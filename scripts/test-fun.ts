@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { HYPE, heatFor, nextRound, recentLimit, squarePos, type Candidate } from '../src/fun.ts';
+import { HYPE, heatFor, branchPlies, nextRound, recentLimit, squarePos, type Candidate } from '../src/fun.ts';
 import { comboPitch } from '../src/sound.ts';
 import { COMBO_MARKS } from '../src/session.ts';
 
@@ -23,4 +23,6 @@ assert.deepEqual([0, 3, 5, 10].map(heatFor), [0, 1, 2, 3]);
 for (const m of COMBO_MARKS) assert.ok(HYPE[m], `shout for ${m}`);
 assert.ok(comboPitch(5) > comboPitch(1));
 assert.equal(comboPitch(13), comboPitch(99));
+assert.deepEqual(branchPlies([['e4', 'e5', 'Nf3'], ['e4', 'e5', 'Bc4'], ['e4', 'c5', 'Nf3']]), [2, 2, 1]);
+assert.deepEqual(branchPlies([['d4']]), [0]);
 console.log('fun ok');

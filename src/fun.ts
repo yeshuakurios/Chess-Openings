@@ -31,6 +31,16 @@ export function squarePos(square: string, orientation: 'white' | 'black'): { x: 
 export const heatFor = (combo: number) => (combo >= 10 ? 3 : combo >= 5 ? 2 : combo >= 3 ? 1 : 0);
 export const HYPE: Record<number, string> = { 5: 'ON FIRE', 10: 'UNSTOPPABLE', 20: 'LEGENDARY', 30: 'UNREAL', 50: 'GODLIKE' };
 
+/** For each line, the first move (0-based ply) that sets it apart from every other line of the opening. */
+export function branchPlies(lines: string[][]): number[] {
+  return lines.map((a, i) => Math.min(a.length - 1, Math.max(0, ...lines.map((b, j) => {
+    if (i === j) return 0;
+    let n = 0;
+    while (n < a.length && a[n] === b[n]) n++;
+    return n;
+  }))));
+}
+
 const reduced = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wrapEl = () => document.querySelector<HTMLElement>('.board-wrap:has(#board)');
 const add = (parent: HTMLElement, cls: string, ms: number) => {

@@ -23,7 +23,7 @@ import { hasMilestone, isComboMark, newTally, snapshot, summarize, tallyMove, ty
 import { HAPTIC, buzz, confetti, floatXp, glowBoard, masteryCelebration, showCombo, toast } from './juice.ts';
 import { esc, screenShell } from './ui.ts';
 import { play, soundButton } from './sound.ts';
-import { burst, heat, nextRound } from './fun.ts';
+import { branchPlies, burst, heat, nextRound } from './fun.ts';
 import { goTo, installNavLinks, trackEntry } from './nav.ts';
 import { answers } from './answers.ts';
 import type { Opening, PlanBoard, Variation } from './types.ts';
@@ -410,15 +410,18 @@ function fixPage(o: Opening, v: Variation, ply: number, san: string) {
 }
 
 function openingPage(o: Opening) {
+  const branch = branchPlies(o.variations.map(v => v.moves.map(m => m.san)));
+  const order = o.variations.map((_, i) => i).sort((a, b) => branch[a] - branch[b] || a - b); // down the trunk, by where each line leaves the others
   app.innerHTML = `
   <main class="page opening-page"><div class="row between head"><a class="back" data-goback href="#/" aria-label="Openings">←</a><h1>${esc(o.name)}</h1>
     <button class="pill shelve" type="button" id="shelve" aria-pressed="${isShelved(o.id)}" aria-label="${isShelved(o.id) ? 'Bring back' : 'Save for later'}"><svg viewBox="0 0 24 24" width="22" height="22" fill="${isShelved(o.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
     ${o.goal.board && goalVariation(o) ? '<div class="board-wrap hero"><div id="goal-board" class="cg-wrap"></div></div>' : ''}
     <details class="more"><summary>Goal</summary><p>${esc(o.summary)}</p><h3>${esc(o.goal.title)}</h3><p>${esc(o.goal.text)}</p><ul>${o.goal.plans.map(p => `<li>${esc(p)}</li>`).join('')}</ul></details>
     <div class="lines">
-    ${o.variations.map((v, i) => {
-      const m = masteryOf(o, v);
+    ${order.map(i => {
+      const v = o.variations[i], m = masteryOf(o, v), ply = branch[i];
       return `<div class="linecard ${lineState(o, v)}">
+        <span class="fork">${moveLabel(ply, v.moves[ply].san)}</span>
         <a href="${href('practice', o.id, v.id)}" aria-label="Practice ${esc(v.name)}"><span class="mini"><span id="line-board-${i}" class="cg-wrap"></span></span><b>${esc(v.name.replace(/\s*\([^)]*\)\s*$/, ''))}${checkOf(o, v)}</b></a>
         <details class="more"><summary aria-label="About ${esc(v.name)}">i</summary><h3>${esc(v.name)}</h3><p>${esc(v.strategy)}</p>
           ${lineReach(o, v) !== undefined ? `<p class="muted">${esc(reachText(lineReach(o, v)))}</p>` : ''}
@@ -432,7 +435,7 @@ function openingPage(o: Opening) {
   if (o.goal.board && gv) drawBoard('goal-board', o, gv, o.goal.board);
   o.variations.forEach((v, i) => {
     const el = document.getElementById(`line-board-${i}`);
-    if (el) staticBoard(el, o.color, fenAfter(v.moves.map(m => m.san), v.board?.ply ?? v.moves.length), []);
+    if (el) staticBoard(el, o.color, fenAfter(v.moves.map(m => m.san), branch[i] + 1), []);
     mountOnOpen('lv-' + i, o, v);
   });
   document.getElementById('shelve')!.onclick = () => { setShelved(o.id, !isShelved(o.id)); goTo('#/'); };
