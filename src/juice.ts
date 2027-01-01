@@ -53,7 +53,7 @@ export function confetti(count = 36) {
   if (reduced()) return;
   const box = document.createElement('div');
   box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
-  const colors = ['#ff9f43', '#ffd166', '#06d6a0', '#4cc9f0', '#f72585'];
+  const colors = ['#21ff7e', '#7dffb0', '#ffffff', '#c6ff00', '#00e5ff'];
   for (let i = 0; i < count; i++) {
     const s = document.createElement('i');
     s.style.left = `${Math.random() * 100}%`;

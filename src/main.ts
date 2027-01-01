@@ -20,8 +20,10 @@ import { aiExplain } from './ai.ts';
 import { lineReach, reachText } from './stats.ts';
 import { DAILY_GOAL, dayKey, earnedNow, levelFor, streaks, totalXp, xpForAttempt } from './gamify.ts';
 import { hasMilestone, isComboMark, newTally, snapshot, summarize, tallyMove, type Snapshot, type Summary, type Tally } from './session.ts';
-import { HAPTIC, buzz, confetti, floatXp, masteryCelebration, showCombo, toast } from './juice.ts';
+import { HAPTIC, buzz, confetti, floatXp, glowBoard, masteryCelebration, showCombo, toast } from './juice.ts';
 import { esc, screenShell } from './ui.ts';
+import { play, soundButton } from './sound.ts';
+import { burst, heat, nextRound } from './fun.ts';
 import { goTo, installNavLinks, trackEntry } from './nav.ts';
 import { answers } from './answers.ts';
 import type { Opening, PlanBoard, Variation } from './types.ts';
@@ -98,9 +100,10 @@ let tally: Tally = newTally();
 /** Instant feedback for one move: a floating +XP, the combo chip and a haptic tap. A wrong move just clears the chip, quietly. */
 function feel(a: { ok: 0 | 1; h: 0 | 1 }) {
   tally = tallyMove(tally, a);
-  if (a.ok) { const mark = isComboMark(tally.combo); floatXp(xpForAttempt(a)); showCombo(tally.combo, mark); buzz(mark ? HAPTIC.mark : HAPTIC.right); }
-  else { showCombo(0); buzz(HAPTIC.wrong); }
+  if (a.ok) { const mark = isComboMark(tally.combo); floatXp(xpForAttempt(a)); showCombo(tally.combo, mark); heat(tally.combo); play(mark ? 'mark' : 'right', tally.combo); buzz(mark ? HAPTIC.mark : HAPTIC.right); }
+  else { showCombo(0); heat(0, true); play('wrong'); buzz(HAPTIC.wrong); }
 }
+const sparks = (o: Opening) => (to: string) => burst(to, o.color, tally.combo + 1);
 /** The milestones in a summary, as short lines (gains only). */
 const wins = (s: Summary) => [
   s.level ? `New title: <b>${esc(s.level)}</b>` : '',
@@ -111,7 +114,7 @@ const wins = (s: Summary) => [
 ].filter(Boolean);
 function celebrate(s: Summary) {
   if (!hasMilestone(s)) return;
-  buzz(HAPTIC.win);
+  buzz(HAPTIC.win); play('win');
   if (s.mastered.length) { masteryCelebration(lineName(s.mastered[0]), s.mastered.length - 1); return; }
   confetti();
   toast(wins(s)[0]);
@@ -135,6 +138,23 @@ async function runSync(rerender: boolean) {
   else { const el = document.getElementById('sync-msg'); if (el) el.textContent = syncText; }
 }
 
+const ICON = {
+  flame: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 2-3 1-7 1-10z" fill="currentColor"/></svg>',
+  play: '<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>',
+  drill: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg>',
+  spots: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg>',
+  ask: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M10 10a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5"/></svg>',
+  games: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 21h10M8 18h8l-1-6 3-3-4-1-1-4-3 4-3 2 3 2z"/></svg>'
+};
+const tile = (to: string, icon: string, label: string, n: number) => `<a class="tile" href="${to}" aria-label="${label}${n ? `: ${n}` : ''}">${icon}${n ? `<b>${n}</b>` : ''}</a>`;
+const shownOpenings = () => {
+  const byOpening = getProgress().games?.byOpening ?? {};
+  return openings.filter(o => !isShelved(o.id)).slice()
+    .sort((a, b) => (byOpening[b.id]?.losses ?? 0) - (byOpening[a.id]?.losses ?? 0)); // most games lost in your own games first
+};
+const coverageOf = (o: Opening) => Math.round(o.variations.reduce((sum, v) => sum + LEVELS.indexOf(masteryOf(o, v).level) / (LEVELS.length - 1), 0) / Math.max(1, o.variations.length) * 100);
+const lineState = (o: Opening, v: Variation) => (masteryOf(o, v).level === 'Mastered' ? 'gold' : isLearned(key(o, v)) ? 'done' : masteryOf(o, v).level === 'New' ? 'new' : 'going');
+
 function home() {
   const due = dueKeys().filter(k => lookup(k)).length + dueFixes(getFixes()).filter(f => lookup(f.k)).length;
   const trouble = troubleSpots(getProgress().attempts, lookup).length;
@@ -145,52 +165,35 @@ function home() {
   let levelUp = false; // best effort: the last level shown is kept on this device only
   try { const seen = Number(localStorage.getItem('level-seen') ?? 0); levelUp = seen > 0 && lv.n > seen; localStorage.setItem('level-seen', String(lv.n)); } catch { /* storage unavailable */ }
   const today = prog.xp[dayKey()] ?? 0, st = streaks(prog.xp);
-  // gentle, never a threat: a live streak is an invitation, a broken one is simply not mentioned
-  const streakText = st.current ? (today ? `<b>${st.current}-day streak</b>` : `Play one line to make it <b>${st.current + 1} days</b>`) : 'Start a streak today';
-  const progressCard = `<div class="quiet"><span>${esc(lv.title)}</span>${levelUp ? '<span class="tag">Level up!</span>' : ''}
-    <div class="goal"><i style="width:${lv.span ? Math.round((lv.into / lv.span) * 100) : 100}%"></i></div>
-    <div class="streak"><span>${streakText}</span><span>${today >= DAILY_GOAL ? '<b>Daily goal done</b>' : `<b>${today}</b>/${DAILY_GOAL} XP today`}</span></div>
-    <div class="goal today"><i style="width:${Math.min(100, Math.round((today / DAILY_GOAL) * 100))}%"></i></div></div>`;
+  const goalPct = Math.min(100, Math.round((today / DAILY_GOAL) * 100));
   const saved = openings.filter(o => isShelved(o.id));
-  const byOpening = getProgress().games?.byOpening ?? {};
-  const shown = openings.filter(o => !isShelved(o.id)).slice()
-    .sort((a, b) => (byOpening[b.id]?.losses ?? 0) - (byOpening[a.id]?.losses ?? 0)); // most games lost in your own games first
-  const totalDone = openings.reduce((n, o) => n + o.variations.filter(v => isLearned(key(o, v))).length, 0);
-  const totalLines = openings.reduce((n, o) => n + o.variations.length, 0);
+  const shown = shownOpenings();
   app.innerHTML = `
-  <main class="page">
-    <div class="row between head"><h1>Opening Goals</h1><a class="gear" href="${href('settings')}" aria-label="Settings">${GEAR}</a></div>
-    <p class="muted">Practice each line until it is perfect. · ${totalDone}/${totalLines} lines completed</p>
-    ${progressCard}
-    <a class="btn primary big" href="${href('drill')}">${due ? 'Play a few lines' : 'Nothing to review. Enjoy your day.'}</a>
-    <div class="row links"><a href="${href('mistakes')}">Tricky spots${trouble ? ` (${trouble})` : ''}</a><a href="${href('ask')}">Questions${waiting ? ` (${waiting})` : ''}</a>${fromGames ? `<a href="${href('games')}">From your games (${fromGames})</a>` : ''}</div>
-    <h2>Openings</h2>
+  <main class="page home">
+    <div class="row between head"><h1 class="sr">Opening Goals</h1>
+      <span class="flame${st.current && today ? ' lit' : ''}" aria-label="${st.current}-day streak">${ICON.flame}${st.current}</span>
+      <span class="ring" style="--p:${goalPct}" role="img" aria-label="${today} of ${DAILY_GOAL} XP today"><b>${today >= DAILY_GOAL ? '✓' : today}</b></span>
+      <span class="spacer"></span>${soundButton()}<a class="gear" href="${href('settings')}" aria-label="Settings">${GEAR}</a></div>
+    <div class="rank"><b>${esc(lv.title)}</b>${levelUp ? '<span class="tag">Level up!</span>' : ''}${lv.next ? `<span>${lv.span - lv.into} XP to ${esc(lv.next)}</span>` : ''}
+      <div class="goal"><i style="width:${lv.span ? Math.round((lv.into / lv.span) * 100) : 100}%"></i></div></div>
+    <a class="playcard" href="${href('flow')}"><span class="knight" aria-hidden="true">♞</span><strong>Play</strong><em>${ICON.play}</em></a>
+    <nav class="tiles">${tile(href('drill'), ICON.drill, 'Drill', due)}${tile(href('mistakes'), ICON.spots, 'Tricky spots', trouble)}${tile(href('ask'), ICON.ask, 'Questions', waiting)}${fromGames ? tile(href('games'), ICON.games, 'From your games', fromGames) : ''}</nav>
+    <div class="map">
     ${shown.map((o, i) => {
-      const losses = byOpening[o.id]?.losses ?? 0;
-      const coverage = Math.round(o.variations.reduce((sum, v) => sum + LEVELS.indexOf(masteryOf(o, v).level) / (LEVELS.length - 1), 0) / Math.max(1, o.variations.length) * 100);
-      const gv = goalVariation(o);
-      const boardId = `home-board-${i}`;
-      return `<div class="card opening-card">
-        <a class="link opening-head" href="${href('o', o.id)}">
-          ${o.goal.board && gv ? `<div class="home-thumb"><div id="${boardId}" class="cg-wrap"></div></div>` : `<span class="dot ${o.color}"></span>`}
-          <div><b>${esc(o.name)}</b>
-          <div class="muted">${esc(o.summary)}</div></div>
-        </a>
-        <div class="tag">${o.color === 'white' ? 'White' : 'Black'} · ${o.variations.length} line${o.variations.length === 1 ? '' : 's'} total · ${coverage} coverage score${losses ? ` · lost ${losses}` : ''}${o.status === 'draft' ? ' · draft' : ''}</div>
-        <div class="goal"><i style="width:${coverage}%"></i></div>
-        <div class="row between">
-          <a class="btn primary" href="${href('practice', o.id, nextLine(o).id)}">Start practicing →</a>
-          <button class="pill" type="button" data-later="${o.id}">Save for later</button>
-        </div>
+      const coverage = coverageOf(o), gv = goalVariation(o);
+      return `<div class="node">
+        <a class="island" href="${href('o', o.id)}" style="--p:${coverage}">
+          <span class="frame">${o.goal.board && gv ? `<span class="home-thumb"><span id="home-board-${i}" class="cg-wrap"></span></span>` : `<span class="dot ${o.color}"></span>`}</span>
+          <b>${esc(o.name)}</b>${o.status === 'draft' ? '<small>draft</small>' : ''}<span class="sr"> ${coverage}% covered</span></a>
+        <div class="pips" aria-hidden="true">${o.variations.map(v => `<i class="pip ${lineState(o, v)}"></i>`).join('')}</div>
       </div>`;
     }).join('')}
+    </div>
     ${saved.length ? `<details class="more saved"><summary>Saved for later · ${saved.length}</summary>
-      ${saved.map(o => `<div class="saved-row"><a href="${href('o', o.id)}"><b>${esc(o.name)}</b><span class="muted"> · ${o.color === 'white' ? 'White' : 'Black'}</span></a>
-        <button class="pill" type="button" data-back="${o.id}">Bring back</button></div>`).join('')}
-      <p class="muted">Saved openings are hidden here and left out of Drill and Mistakes. Your progress on them is kept.</p></details>` : ''}
+      ${saved.map(o => `<div class="saved-row"><a href="${href('o', o.id)}"><b>${esc(o.name)}</b></a>
+        <button class="pill" type="button" data-back="${o.id}">Bring back</button></div>`).join('')}</details>` : ''}
   </main>`;
   shown.forEach((o, i) => { const gv = goalVariation(o); if (o.goal.board && gv) drawBoard(`home-board-${i}`, o, gv, o.goal.board); });
-  app.querySelectorAll<HTMLButtonElement>('[data-later]').forEach(b => { b.onclick = () => { setShelved(b.dataset.later!, true); route(); }; });
   app.querySelectorAll<HTMLButtonElement>('[data-back]').forEach(b => { b.onclick = () => { setShelved(b.dataset.back!, false); route(); }; });
 }
 
@@ -408,31 +411,30 @@ function fixPage(o: Opening, v: Variation, ply: number, san: string) {
 
 function openingPage(o: Opening) {
   app.innerHTML = `
-  <main class="page"><a class="back" data-goback href="#/">← Openings</a>
-    <h1>${esc(o.name)}</h1>
-    <div class="row"><button class="pill" type="button" id="shelve">${isShelved(o.id) ? 'Bring back to Home' : 'Save for later'}</button></div>
-    <div class="card hero-card"><div class="tag">Positional goal</div>
-      <h3>${esc(o.goal.title)}</h3><p class="lead">${esc(splitLead(o.goal.text)[0])}</p>
-      ${fold(splitLead(o.goal.text)[1], o.goal.plans, 'The full plan')}
-      ${boardFold('goal-board', o.goal.board)}</div>
-    <h2>Variations</h2>
+  <main class="page opening-page"><div class="row between head"><a class="back" data-goback href="#/" aria-label="Openings">←</a><h1>${esc(o.name)}</h1>
+    <button class="pill" type="button" id="shelve">${isShelved(o.id) ? 'Bring back' : 'Save for later'}</button></div>
+    ${o.goal.board && goalVariation(o) ? '<div class="board-wrap hero"><div id="goal-board" class="cg-wrap"></div></div>' : ''}
+    <details class="more"><summary>Goal</summary><h3>${esc(o.goal.title)}</h3><p>${esc(o.goal.text)}</p><ul>${o.goal.plans.map(p => `<li>${esc(p)}</li>`).join('')}</ul></details>
+    <div class="lines">
     ${o.variations.map((v, i) => {
-      const m = masteryOf(o, v), active = m.level !== 'New' && m.level !== 'Mastered';
-      if (!active) return `<div class="card compact"><div><b>${esc(v.name)}</b>${checkOf(o, v)}<span class="tag">${m.level}</span></div>
-        <div class="row"><a class="btn primary" href="${href('practice', o.id, v.id)}">Practice</a></div></div>`;
-      const [lead, rest] = splitLead(v.strategy);
-      return `<div class="card"><b>${esc(v.name)}</b>${checkOf(o, v)}
-      <p class="muted">${esc(lead)}</p>
-      ${viewFold('lv-' + i)}
-      ${fold(rest, [], 'Read the strategy')}
-      ${lineReach(o, v) !== undefined ? `<p class="muted">${esc(reachText(lineReach(o, v)))}</p>` : ''}
-      <div class="row"><a class="btn primary" href="${href('practice', o.id, v.id)}">Practice</a>
-      <span class="tag">${m.level}</span></div>
-      <p class="muted">${m.hint}</p></div>`;
+      const m = masteryOf(o, v);
+      return `<div class="linecard ${lineState(o, v)}">
+        <a href="${href('practice', o.id, v.id)}" aria-label="Practice ${esc(v.name)}"><span class="mini"><span id="line-board-${i}" class="cg-wrap"></span></span><b>${esc(v.name)}${checkOf(o, v)}</b></a>
+        <details class="more"><summary aria-label="About ${esc(v.name)}">i</summary><p>${esc(v.strategy)}</p>
+          ${lineReach(o, v) !== undefined ? `<p class="muted">${esc(reachText(lineReach(o, v)))}</p>` : ''}
+          <p class="muted">${m.level}. ${m.hint}</p>${viewFold('lv-' + i)}</details>
+      </div>`;
     }).join('')}
+    </div>
+    <a class="fab" href="${href('practice', o.id, nextLine(o).id)}" aria-label="Play the next line">${ICON.play}</a>
   </main>`;
-  drawOnOpen('goal-board', o, goalVariation(o), o.goal.board);
-  o.variations.forEach((v, i) => { const m = masteryOf(o, v); if (m.level !== 'New' && m.level !== 'Mastered') mountOnOpen('lv-' + i, o, v); });
+  const gv = goalVariation(o);
+  if (o.goal.board && gv) drawBoard('goal-board', o, gv, o.goal.board);
+  o.variations.forEach((v, i) => {
+    const el = document.getElementById(`line-board-${i}`);
+    if (el) staticBoard(el, o.color, fenAfter(v.moves.map(m => m.san), v.board?.ply ?? v.moves.length), []);
+    mountOnOpen('lv-' + i, o, v);
+  });
   document.getElementById('shelve')!.onclick = () => { setShelved(o.id, !isShelved(o.id)); goTo('#/'); };
 }
 
@@ -471,7 +473,7 @@ async function practice(o: Opening, v: Variation, startPly?: number) {
   const run = async () => {
     btn('again').hidden = true; btn('done').hidden = true;
     const before = takeSnapshot(); tally = newTally();
-    const mistakes = await playLine(ui(), o, v, { stopped: () => my !== token, ...(startPly ? { startPly } : {}), onAttempt: a => { logAttempt({ ...a, k: key(o, v), m: 'p', ...(startPly ? { o: 1 as const } : {}) }); feel(a); } });
+    const mistakes = await playLine(ui(), o, v, { stopped: () => my !== token, onSquare: sparks(o), ...(startPly ? { startPly } : {}), onAttempt: a => { logAttempt({ ...a, k: key(o, v), m: 'p', ...(startPly ? { o: 1 as const } : {}) }); feel(a); } });
     if (my !== token) return;
     if (!startPly) { startCard(key(o, v)); if (mistakes === 0) { markLearned(key(o, v)); awardLineBonus(); } } // starting mid-line is a spot check, not a whole line
     const s = summarize(before, takeSnapshot(), tally, getProgress().xp);
@@ -503,7 +505,7 @@ async function reviewFixes(ids: string[], my: number, title = 'A mistake from yo
     app.innerHTML = screenShell(title, esc(o.name), `${hintBtn}<button class="btn primary" id="nextline" hidden>Next</button><button class="btn" id="enough" hidden>That's enough for today</button>`, lineMenu(o, v).map(m => ({ ...m, active: false })));
     let wrong = 0, hinted = false, ms = 0;
     showCombo(tally.combo);
-    await playLine(ui(), o, v, { stopped: () => my !== token, startPly: f.p, single: true, onAttempt: a => {
+    await playLine(ui(), o, v, { stopped: () => my !== token, onSquare: sparks(o), startPly: f.p, single: true, onAttempt: a => {
       logAttempt({ ...a, k: f.k, m: 'd', o: 1 }); feel(a);
       if (!a.ok) wrong++; else { hinted = hinted || !!a.h; ms = a.ms; }
     } });
@@ -536,7 +538,7 @@ async function drill() {
     const learned = Object.keys(getProgress().cards).length;
     app.innerHTML = `<main class="page"><a class="back" data-goback href="#/">← Home</a><h1>Drill</h1>
       <div class="card"><b>${learned ? 'Nothing is due right now.' : 'Nothing to drill yet.'}</b>
-      <p class="muted">${learned ? 'Come back later; the scheduler will bring lines back just before you would forget them.' : 'Finish a line in Practice and it will appear here.'}</p></div></main>`;
+      <p class="muted">${learned ? 'Come back later; the scheduler will bring lines back just before you would forget them.' : 'Finish a line in Practice and it will appear here.'}</p></div><a class="btn primary big" href="${href('flow')}">Keep playing</a></main>`;
     return;
   }
   let combo = 0, played = 0, fixesDone = 0, stopped = false;
@@ -550,7 +552,7 @@ async function drill() {
     const [o, v] = lookup(k)!;
     app.innerHTML = screenShell('Drill', `${esc(o.name)}`, `${hintBtn}<button class="btn primary" id="nextline" hidden>Next</button><button class="btn" id="enough" hidden>That's enough for today</button>`, lineMenu(o, v).map(m => ({ ...m, active: false })));
     showCombo(tally.combo); // the run of correct moves carries across lines in one sitting
-    const mistakes = await playLine(ui(), o, v, { stopped: () => my !== token, onAttempt: a => { logAttempt({ ...a, k: key(o, v), m: 'd' }); feel(a); } });
+    const mistakes = await playLine(ui(), o, v, { stopped: () => my !== token, onSquare: sparks(o), onAttempt: a => { logAttempt({ ...a, k: key(o, v), m: 'd' }); feel(a); } });
     if (my !== token) return;
     review(k, mistakes);
     if (mistakes === 0) awardLineBonus();
@@ -566,7 +568,7 @@ async function drill() {
     if (LEVELS.indexOf(m.level) >= 2 && from !== undefined && !hadSpotCheckToday(k, getProgress().attempts)) {
       app.innerHTML = screenShell('Spot check', esc(o.name), `${hintBtn}<button class="btn primary" id="nextline" hidden>Next</button><button class="btn" id="enough" hidden>That's enough for today</button>`, lineMenu(o, v).map(m => ({ ...m, active: false })));
       showCombo(tally.combo);
-      await playLine(ui(), o, v, { stopped: () => my !== token, startPly: from, onAttempt: a => { logAttempt({ ...a, k, m: 'd', o: 1 }); feel(a); } });
+      await playLine(ui(), o, v, { stopped: () => my !== token, onSquare: sparks(o), startPly: from, onAttempt: a => { logAttempt({ ...a, k, m: 'd', o: 1 }); feel(a); } });
       if (my !== token) return;
       if (!(await goOn())) break;
       if (my !== token) return;
@@ -586,6 +588,56 @@ async function drill() {
   celebrate(s);
 }
 
+const NEXT_MS = 2600;
+/** Count down on the Next button after a clean line; it waits while anything is open over the board. A tap goes at once. */
+const autoNext = (my: number, clean: boolean) => new Promise<boolean>(res => {
+  const n = btn('nextline'), e = btn('enough');
+  n.hidden = false; e.hidden = false;
+  let left = NEXT_MS, timer: ReturnType<typeof setInterval> | undefined;
+  const done = (go: boolean) => { clearInterval(timer); res(go); };
+  n.onclick = () => done(true); e.onclick = () => done(false);
+  if (!clean) return; // after a slip, take your time
+  n.classList.add('counting'); n.style.setProperty('--left', '0');
+  timer = setInterval(() => {
+    if (my !== token) return done(false);
+    if (document.hidden || document.querySelector('.mv-overlay, .mastery-pop, .msg.open, details[open]')) return;
+    left -= 100; n.style.setProperty('--left', String(Math.round(100 - (left / NEXT_MS) * 100)));
+    if (left <= 0) done(true);
+  }, 100);
+});
+
+/** Endless play: one line after another until you say stop. Due lines count as reviews; extra rounds leave the review schedule alone. */
+async function flow() {
+  const my = ++token;
+  const recent: string[] = [];
+  let run = 0, rounds = 0;
+  tally = newTally();
+  while (my === token) {
+    const due = new Set(dueKeys());
+    const lines = shownOpenings().flatMap(o => o.variations.map(v => ({ k: key(o, v), due: due.has(key(o, v)), learned: isLearned(key(o, v)), level: LEVELS.indexOf(masteryOf(o, v).level) })));
+    const pick = nextRound(lines, recent);
+    const found = pick && lookup(pick.k);
+    if (!pick || !found) { goTo('#/'); return; }
+    const [o, v] = found;
+    recent.push(pick.k); rounds++;
+    app.innerHTML = screenShell(`Round ${rounds}`, esc(o.name), `${hintBtn}<button class="btn primary" id="nextline" hidden>Next</button><button class="btn" id="plan" hidden>Plan</button><button class="btn" id="enough" hidden>Stop</button>`);
+    showCombo(tally.combo); heat(tally.combo);
+    const before = takeSnapshot();
+    const mistakes = await playLine(ui(), o, v, { stopped: () => my !== token, onSquare: sparks(o), onAttempt: a => { logAttempt({ ...a, k: pick.k, m: pick.due ? 'd' : 'p' }); feel(a); } });
+    if (my !== token) return;
+    if (pick.due) review(pick.k, mistakes); else startCard(pick.k);
+    if (mistakes === 0) { if (!pick.due) markLearned(pick.k); awardLineBonus(); run++; play('win'); confetti(24); glowBoard(); } else run = 0;
+    const s = summarize(before, takeSnapshot(), tally, getProgress().xp);
+    document.getElementById('msg')?.insertAdjacentHTML('beforeend', `<div class="stat">+${s.xp} XP · ${run} clean in a row · ${s.goal.today >= s.goal.target ? 'daily goal done' : `${s.goal.today}/${s.goal.target} today`}</div>`);
+    if (hasMilestone(s)) celebrate(s);
+    app.querySelectorAll<HTMLElement>('#hint, #ask, .controls .more').forEach(el => { el.hidden = true; }); // room for Next and Stop
+    const plan = btn('plan');
+    if (v.plan?.steps.length) { plan.hidden = false; plan.onclick = () => void openPlan(o, v); }
+    if (!(await autoNext(my, mistakes === 0))) break;
+  }
+  if (my === token) goTo('#/');
+}
+
 function route() {
   document.querySelector('.mv-overlay')?.remove();
   trackEntry();
@@ -599,6 +651,7 @@ function route() {
   else if (a === 'fix' && o && v && d) fixPage(o, v, Number(d), decodeURIComponent(e ?? ''));
   else if (a === 'fixit' && b) void fixDrillOne(decodeURIComponent(b));
   else if (a === 'drill') void drill();
+  else if (a === 'flow') void flow();
   else if (a === 'mistakes') mistakesPage();
   else if (a === 'ask') askPage();
   else if (a === 'settings') settingsPage();
