@@ -412,15 +412,15 @@ function fixPage(o: Opening, v: Variation, ply: number, san: string) {
 function openingPage(o: Opening) {
   app.innerHTML = `
   <main class="page opening-page"><div class="row between head"><a class="back" data-goback href="#/" aria-label="Openings">←</a><h1>${esc(o.name)}</h1>
-    <button class="pill" type="button" id="shelve">${isShelved(o.id) ? 'Bring back' : 'Save for later'}</button></div>
+    <button class="pill shelve" type="button" id="shelve" aria-pressed="${isShelved(o.id)}" aria-label="${isShelved(o.id) ? 'Bring back' : 'Save for later'}"><svg viewBox="0 0 24 24" width="22" height="22" fill="${isShelved(o.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
     ${o.goal.board && goalVariation(o) ? '<div class="board-wrap hero"><div id="goal-board" class="cg-wrap"></div></div>' : ''}
-    <details class="more"><summary>Goal</summary><h3>${esc(o.goal.title)}</h3><p>${esc(o.goal.text)}</p><ul>${o.goal.plans.map(p => `<li>${esc(p)}</li>`).join('')}</ul></details>
+    <details class="more"><summary>Goal</summary><p>${esc(o.summary)}</p><h3>${esc(o.goal.title)}</h3><p>${esc(o.goal.text)}</p><ul>${o.goal.plans.map(p => `<li>${esc(p)}</li>`).join('')}</ul></details>
     <div class="lines">
     ${o.variations.map((v, i) => {
       const m = masteryOf(o, v);
       return `<div class="linecard ${lineState(o, v)}">
-        <a href="${href('practice', o.id, v.id)}" aria-label="Practice ${esc(v.name)}"><span class="mini"><span id="line-board-${i}" class="cg-wrap"></span></span><b>${esc(v.name)}${checkOf(o, v)}</b></a>
-        <details class="more"><summary aria-label="About ${esc(v.name)}">i</summary><p>${esc(v.strategy)}</p>
+        <a href="${href('practice', o.id, v.id)}" aria-label="Practice ${esc(v.name)}"><span class="mini"><span id="line-board-${i}" class="cg-wrap"></span></span><b>${esc(v.name.replace(/\s*\([^)]*\)\s*$/, ''))}${checkOf(o, v)}</b></a>
+        <details class="more"><summary aria-label="About ${esc(v.name)}">i</summary><h3>${esc(v.name)}</h3><p>${esc(v.strategy)}</p>
           ${lineReach(o, v) !== undefined ? `<p class="muted">${esc(reachText(lineReach(o, v)))}</p>` : ''}
           <p class="muted">${m.level}. ${m.hint}</p>${viewFold('lv-' + i)}</details>
       </div>`;
@@ -463,7 +463,7 @@ const nextLine = (o: Opening) => o.variations.find(v => !isLearned(key(o, v))) ?
 
 const btn = (id: string) => document.getElementById(id) as HTMLButtonElement;
 const ui = (): Ui => ({ board: document.getElementById('board')!, hint: btn('hint'), prev: btn('prev'), fwd: btn('fwd'), resume: (document.getElementById('resume') as HTMLButtonElement | null) ?? undefined, why: (document.getElementById('why') as HTMLButtonElement | null) ?? undefined, flag: (document.getElementById('flag') as HTMLButtonElement | null) ?? undefined, ask: (document.getElementById('ask') as HTMLButtonElement | null) ?? undefined, paste: (document.getElementById('paste') as HTMLButtonElement | null) ?? undefined });
-const hintBtn = `<button class="ctl" id="prev" aria-label="Back one move">‹</button><button class="ctl" id="hint">Hint</button><button class="ctl" id="fwd" aria-label="Forward one move">›</button><button class="btn primary" id="resume" hidden>Back to the line</button><button class="btn" id="ask">Ask a question</button><details class="more inline"><summary>More</summary><button class="btn" id="paste">Paste explanation</button></details>`;
+const hintBtn = `<button class="ctl" id="prev" aria-label="Back one move">‹</button><button class="ctl" id="hint" aria-label="Hint"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 15a6 6 0 1 1 7 0c-.6.5-.5 1-.5 1.5H9c0-.5.1-1-.5-1.5z"/></svg></button><button class="ctl" id="fwd" aria-label="Forward one move">›</button><button class="btn primary" id="resume" hidden>Back to the line</button><button class="btn" id="ask" aria-label="Ask a question"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M10 10a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5"/></svg></button><details class="more inline"><summary aria-label="More">⋯</summary><button class="btn" id="paste">Paste explanation</button></details>`;
 
 const endBtns = `<button class="btn primary" id="again" hidden>Again</button><button class="btn" id="done" hidden>Done</button>`;
 
@@ -589,6 +589,7 @@ async function drill() {
 }
 
 const NEXT_MS = 2600;
+const recent: string[] = []; // lines played this visit, so Stop then Play does not serve the same one again
 /** Count down on the Next button after a clean line; it waits while anything is open over the board. A tap goes at once. */
 const autoNext = (my: number, clean: boolean) => new Promise<boolean>(res => {
   const n = btn('nextline'), e = btn('enough');
@@ -609,7 +610,6 @@ const autoNext = (my: number, clean: boolean) => new Promise<boolean>(res => {
 /** Endless play: one line after another until you say stop. Due lines count as reviews; extra rounds leave the review schedule alone. */
 async function flow() {
   const my = ++token;
-  const recent: string[] = [];
   let run = 0, rounds = 0;
   tally = newTally();
   while (my === token) {
@@ -621,16 +621,16 @@ async function flow() {
     const [o, v] = found;
     recent.push(pick.k); rounds++;
     app.innerHTML = screenShell(`Round ${rounds}`, esc(o.name), `${hintBtn}<button class="btn primary" id="nextline" hidden>Next</button><button class="btn" id="plan" hidden>Plan</button><button class="btn" id="enough" hidden>Stop</button>`);
-    showCombo(tally.combo); heat(tally.combo);
+    showCombo(tally.combo); heat(tally.combo, false, false);
     const before = takeSnapshot();
     const mistakes = await playLine(ui(), o, v, { stopped: () => my !== token, onSquare: sparks(o), onAttempt: a => { logAttempt({ ...a, k: pick.k, m: pick.due ? 'd' : 'p' }); feel(a); } });
     if (my !== token) return;
     if (pick.due) review(pick.k, mistakes); else startCard(pick.k);
-    if (mistakes === 0) { if (!pick.due) markLearned(pick.k); awardLineBonus(); run++; play('win'); confetti(24); glowBoard(); } else run = 0;
+    if (mistakes === 0) { markLearned(pick.k); awardLineBonus(); run++; setBestCombo(run); play('win'); confetti(24); glowBoard(); } else run = 0;
     const s = summarize(before, takeSnapshot(), tally, getProgress().xp);
     document.getElementById('msg')?.insertAdjacentHTML('beforeend', `<div class="stat">+${s.xp} XP · ${run} clean in a row · ${s.goal.today >= s.goal.target ? 'daily goal done' : `${s.goal.today}/${s.goal.target} today`}</div>`);
     if (hasMilestone(s)) celebrate(s);
-    app.querySelectorAll<HTMLElement>('#hint, #ask, .controls .more').forEach(el => { el.hidden = true; }); // room for Next and Stop
+    app.querySelectorAll<HTMLElement>('#hint, #ask, .controls .more').forEach(el => { el.hidden = true; el.removeAttribute('open'); }); // room for Next and Stop
     const plan = btn('plan');
     if (v.plan?.steps.length) { plan.hidden = false; plan.onclick = () => void openPlan(o, v); }
     if (!(await autoNext(my, mistakes === 0))) break;

@@ -56,10 +56,10 @@ export function burst(square: string, orientation: 'white' | 'black', combo: num
 }
 
 /** Board glow that grows with the run, and a shout at milestones. A wrong move flashes red. */
-export function heat(combo: number, wrong = false) {
+export function heat(combo: number, wrong = false, shout = true) {
   const wrap = wrapEl();
   if (!wrap) return;
   wrap.dataset.heat = String(heatFor(combo));
   if (wrong && !reduced()) { wrap.classList.remove('miss'); void wrap.offsetWidth; wrap.classList.add('miss'); }
-  if (HYPE[combo] && !reduced()) add(wrap, 'hype', 1100).textContent = HYPE[combo];
+  if (shout && HYPE[combo] && !reduced()) add(wrap, 'hype', 1100).textContent = HYPE[combo];
 }

@@ -10,7 +10,8 @@ export function setProgress(frac: number) { $('bar-fill').style.width = `${Math.
 /** The card shows the headline only; tapping it opens the rest over the board, so the board never moves. */
 export function setMessage(html: string, done = false) {
   const el = $('msg'); el.innerHTML = html; el.classList.toggle('done', done);
-  el.classList.remove('open'); el.classList.toggle('has-head', html.includes('<b>'));
+  el.classList.remove('open'); // A headline is a leading bold sentence or title; a bold move followed by its lesson stays in full. Video rendering keeps the whole card.
+  el.classList.toggle('has-head', !document.body.classList.contains('autoplay') && /^<b>[^<]*(\.<\/b>|<\/b>(<br>|<div|$))/.test(html));
 }
 export const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 
