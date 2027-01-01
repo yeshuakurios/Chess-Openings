@@ -103,7 +103,7 @@ export async function showMistake(board: Board, fen: string, x: Mistake, stopped
 }
 
 /** The user plays their side from memory. Only the line's move is accepted. Arrows let them look back and forth. Resolves with the mistake count. */
-export function playLine(ui: Ui, o: Opening, v: Variation, opts: { stopped: () => boolean; startPly?: number; single?: boolean; onAttempt?: (a: { p: number; ok: 0 | 1; h: 0 | 1; ms: number; s?: string }) => void }): Promise<number> {
+export function playLine(ui: Ui, o: Opening, v: Variation, opts: { stopped: () => boolean; startPly?: number; single?: boolean; onAttempt?: (a: { p: number; ok: 0 | 1; h: 0 | 1; ms: number; s?: string }) => void; onSquare?: (to: Key) => void }): Promise<number> {
   return new Promise(resolve => {
     const chess = new Chess();
     const board = createBoard(ui.board, o.color);
@@ -184,6 +184,7 @@ export function playLine(ui: Ui, o: Opening, v: Variation, opts: { stopped: () =
       const ok = m.san === v.moves[idx].san;
       opts.onAttempt?.({ p: idx, ok: ok ? 1 : 0, h: hinted ? 1 : 0, ms: Math.round(performance.now() - turnStart), ...(ok ? {} : { s: m.san }) });
       if (ok) {
+        opts.onSquare?.(to);
         showWhy(false); wrong = undefined;
         last = [from, to]; lasts[++idx] = last; view = idx;
         setEval(v.moves[idx - 1].eval); setProgress(idx / v.moves.length);

@@ -1,3 +1,4 @@
+import { soundButton } from './sound.ts';
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
 export const winPct = (pawns: number) => 50 + 50 * (2 / (1 + Math.exp(-0.368 * pawns)) - 1);
@@ -6,8 +7,11 @@ export function setEval(pawns: number) {
   $('eval-label').textContent = pawns > 0 ? `+${pawns.toFixed(1)}` : pawns.toFixed(1);
 }
 export function setProgress(frac: number) { $('bar-fill').style.width = `${Math.round(frac * 100)}%`; }
+/** The card shows the headline only; tapping it opens the rest over the board, so the board never moves. */
 export function setMessage(html: string, done = false) {
   const el = $('msg'); el.innerHTML = html; el.classList.toggle('done', done);
+  el.classList.remove('open'); // A headline is a leading bold sentence or title; a bold move followed by its lesson stays in full. Video rendering keeps the whole card.
+  el.classList.toggle('has-head', !document.body.classList.contains('autoplay') && /^<b>[^<]*(\.<\/b>|<\/b>(<br>|<div|$))/.test(html));
 }
 export const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
 
@@ -26,9 +30,9 @@ export function screenShell(title: string, subtitle: string, controls: string, m
     : `<b>${esc(title)}</b>`;
   return `
   <header class="top"><a class="back" href="#/" id="back" data-goback aria-label="Back">←</a>
-    <div class="title">${titleHtml}<span>${esc(subtitle)}</span></div><span class="combo" id="combo" hidden aria-label="Moves in a row"></span>${picker}</header>
+    <div class="title">${titleHtml}<span>${esc(subtitle)}</span></div><span class="combo" id="combo" hidden aria-label="Moves in a row"></span>${picker}${soundButton()}</header>
   <div class="bar"><div id="bar-fill"></div></div>
-  <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  <div class="msgbox"><div class="msg" id="msg" role="status" aria-live="polite" tabindex="0"></div></div>
   <div class="eval"><div id="eval-fill"></div><span id="eval-label">0.2</span></div>
   <div class="board-wrap"><div id="board" class="cg-wrap" aria-label="Chess board"></div></div>
   <nav class="controls">${controls}</nav>`;
@@ -38,6 +42,8 @@ export function screenShell(title: string, subtitle: string, controls: string, m
 // Guarded: some test scripts import this module under Node, with no document.
 if (typeof document !== 'undefined') document.addEventListener('click', e => {
   const t = e.target as HTMLElement;
+  const msg = document.getElementById('msg');
+  if (msg) msg.classList.toggle('open', !!t.closest('#msg') && !msg.classList.contains('open'));
   for (const [b, m] of [['modebtn', 'modemenu'], ['linebtn', 'linemenu']]) {
     const btn = t.closest<HTMLButtonElement>(`#${b}`), menu = document.getElementById(m);
     if (!menu) continue;
