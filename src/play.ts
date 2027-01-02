@@ -1,6 +1,8 @@
+import { brief } from './brief';
 import { Chess } from 'chess.js';
 import type { Key } from 'chessground/types';
 import { createBoard, type Board } from './board.ts';
+import { telestrate } from './telestrate.ts';
 import { esc, setEval, setMessage, setProgress } from './ui.ts';
 import { whyNot } from './why.ts';
 import { movePopularity } from './stats.ts';
@@ -33,7 +35,7 @@ function wireAsk(btn: HTMLButtonElement | undefined, o: Opening, v: Variation, p
     document.querySelector('.mv-overlay')?.remove();
     const wrap = document.createElement('div');
     wrap.className = 'mv-overlay'; wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', 'Ask a question');
-    wrap.innerHTML = '<main class="page"><h1>Ask a question</h1><p class="muted">Leave it empty to ask "why this move?". Copy the prompt, paste it in Claude, then copy the reply and tap Paste explanation.</p><div class="card"><textarea id="aq" rows="3" maxlength="300" placeholder="Your question about this move" aria-label="Your question"></textarea><textarea id="ap" rows="5" readonly aria-label="Prompt to copy"></textarea><div class="row"><button class="btn primary" id="acopy">Copy prompt</button><button class="btn" id="aclose">Close</button><span class="muted" id="amsg"></span></div></div></main>';
+    wrap.innerHTML = '<main class="page"><h1>Ask a question</h1><p class="muted">Blank asks "why this move?". Copy, ask Claude, then Paste explanation.</p><div class="card"><textarea id="aq" rows="3" maxlength="300" placeholder="Your question about this move" aria-label="Your question"></textarea><textarea id="ap" rows="5" readonly aria-label="Prompt to copy"></textarea><div class="row"><button class="btn primary" id="acopy">Copy prompt</button><button class="btn" id="aclose">Close</button><span class="muted" id="amsg"></span></div></div></main>';
     document.body.appendChild(wrap);
     const q = wrap.querySelector<HTMLTextAreaElement>('#aq')!, out = wrap.querySelector<HTMLTextAreaElement>('#ap')!, msg = wrap.querySelector<HTMLElement>('#amsg')!;
     const build = () => { out.value = buildAskPrompt(o, v, p, q.value); };
@@ -118,6 +120,9 @@ export function playLine(ui: Ui, o: Opening, v: Variation, opts: { stopped: () =
     setEval(START_EVAL); setProgress(0);
     setMessage(`<b>${v.name}</b><br>Play your moves from memory.`);
 
+    // Football telestrator on the Modern Defence: draw the move that led to position `k` (0 clears).
+    const draw = (k: number) => { const wrap = ui.board.closest('.board-wrap'); if (wrap) telestrate(wrap, o.id === 'modern-defence' ? v.moves.slice(0, k).map(m => m.san) : [], o.color); };
+    draw(0);
     const at = (k: number) => { const c = new Chess(); for (let i = 0; i < k; i++) c.move(v.moves[i].san); return c; };
     const live = () => view === idx;
     // the move the button is about: the one being asked now, or the one on screen when looking back, or the last one when the line is done
@@ -125,7 +130,7 @@ export function playLine(ui: Ui, o: Opening, v: Variation, opts: { stopped: () =
     const syncFlag = wireFlag(ui.flag, key(o, v), flagPly), syncAsk = wireAsk(ui.ask, o, v, flagPly), syncPaste = wirePaste(ui.paste, key(o, v), flagPly);
     const syncArrows = () => { ui.prev.disabled = busy || view === 0; ui.fwd.disabled = busy || live(); syncFlag(); syncAsk(); syncPaste(); };
     const showLive = () => {
-      view = idx; board.clearArrow(); syncArrows();
+      view = idx; board.clearArrow(); syncArrows(); draw(idx);
       if (finished) { board.show(chess, last); return; }
       if (chess.turn() === user) {
         if (turnPly !== idx) { turnPly = idx; turnStart = performance.now(); hinted = false; }
@@ -133,7 +138,7 @@ export function playLine(ui: Ui, o: Opening, v: Variation, opts: { stopped: () =
       } else board.show(chess, last);
     };
     const showView = (k: number) => {
-      view = k; board.lock(); board.clearArrow();
+      view = k; board.lock(); board.clearArrow(); draw(k);
       board.show(at(k), lasts[k]);
       setEval(k ? v.moves[k - 1].eval : START_EVAL); setProgress(k / v.moves.length);
       setMessage(k ? `<b>${moveLabel(k - 1, v.moves[k - 1].san)}</b> ${noteFor(o, v, k - 1)}` : 'Start position.');
@@ -152,13 +157,13 @@ export function playLine(ui: Ui, o: Opening, v: Variation, opts: { stopped: () =
     const apply = (san: string) => {
       const m = chess.move(san);
       last = [m.from as Key, m.to as Key]; lasts[++idx] = last; view = idx;
-      setEval(v.moves[idx - 1].eval); setProgress(idx / v.moves.length);
+      setEval(v.moves[idx - 1].eval); setProgress(idx / v.moves.length); draw(idx);
     };
     const next = async () => {
       if (opts.stopped()) return;
       busy = true; syncArrows();
       while (idx < v.moves.length && chess.turn() !== user) {
-        board.show(chess, last); await wait(450); if (opts.stopped()) return;
+        board.show(chess, last); await wait(o.id === 'modern-defence' && idx ? 1600 : 450); if (opts.stopped()) return;
         apply(v.moves[idx].san);
       }
       busy = false;
@@ -167,7 +172,7 @@ export function playLine(ui: Ui, o: Opening, v: Variation, opts: { stopped: () =
     };
     // A known common slip: show the consequence on the board, then put the position back so the user can try again.
     const demo = async (x: Mistake) => {
-      busy = true; syncArrows();
+      busy = true; syncArrows(); draw(0); // the marks belong to the line, not to the wrong move
       const shown = await showMistake(board, chess.fen(), x, opts.stopped);
       if (!shown || opts.stopped()) return;
       const back = ui.resume;
@@ -186,7 +191,7 @@ export function playLine(ui: Ui, o: Opening, v: Variation, opts: { stopped: () =
       if (ok) {
         opts.onSquare?.(to);
         showWhy(false); wrong = undefined;
-        last = [from, to]; lasts[++idx] = last; view = idx;
+        last = [from, to]; lasts[++idx] = last; view = idx; draw(idx);
         setEval(v.moves[idx - 1].eval); setProgress(idx / v.moves.length);
         if (opts.single) { // a mistake card: only this one position is asked
           finished = true; board.lock(); board.clearArrow(); setProgress(1); syncArrows();
@@ -210,7 +215,7 @@ export function playLine(ui: Ui, o: Opening, v: Variation, opts: { stopped: () =
     ui.hint.onclick = () => { if (!finished && !busy && live() && idx < v.moves.length && chess.turn() === user) { mistakes++; hinted = true; const e = expected(); board.arrow(e.from as Key, e.to as Key); } };
     if (opts.startPly) { // spot check: set the position up without animation, then play on from there
       for (let i = 0; i < opts.startPly; i++) { const m = chess.move(v.moves[i].san); last = [m.from as Key, m.to as Key]; lasts[++idx] = last; }
-      view = idx; setEval(v.moves[idx - 1].eval); setProgress(idx / v.moves.length);
+      view = idx; setEval(v.moves[idx - 1].eval); setProgress(idx / v.moves.length); draw(idx);
       setMessage(opts.single ? '<b>A mistake from your games</b><br>Find the move that fits the plan.' : '<b>Spot check</b><br>Pick up the line from this position.');
     }
     void next();
@@ -232,7 +237,7 @@ export function walkLine(ui: Ui, o: Opening, v: Variation, controls: { next: HTM
     setEval(idx ? v.moves[idx - 1].eval : START_EVAL); setProgress(idx / v.moves.length);
     const m = v.moves[idx - 1];
     const pop = idx && !m.versus?.length ? movePopularity(m, (idx - 1) % 2 === 0 === (o.color === 'white')) : ''; // the contrast text needs the room
-    setMessage(idx ? `<b>${moveLabel(idx - 1, m.san)}</b> ${noteFor(o, v, idx - 1)}${pop ? `<div class="stat">${pop}</div>` : ''}` : `<b>${esc(o.goal.title)}.</b> ${esc(v.strategy)}<div class="stat">Press Next to step through ${esc(v.name)}.</div>`);
+    setMessage(idx ? `<b>${moveLabel(idx - 1, m.san)}</b> ${noteFor(o, v, idx - 1)}${pop ? `<div class="stat">${pop}</div>` : ''}` : `<b>${esc(o.goal.title)}.</b> ${esc(brief(v.strategy))}<div class="stat">Press Next.</div>`);
     controls.prev.disabled = idx === 0;
     controls.next.textContent = idx === v.moves.length ? 'Finish' : 'Next';
     syncFlag(); syncAsk(); syncPaste();

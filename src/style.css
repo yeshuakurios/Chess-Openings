@@ -401,3 +401,15 @@ h1,h2,.title b,.modebtn,.playcard strong,.hype,.rank b,.summary .big-num{font-fa
 .controls .ctl#hint{border-radius:999px}
 .pill.shelve{width:var(--tap);height:var(--tap);padding:0;display:grid;place-items:center}
 .modeitem.on,.modeitem.on *,.lineitem.on,.lineitem.on *{color:#03140a!important}
+
+/* Football telestrator drawn over the board. It never takes taps, and fades back so the pieces stay readable. */
+.tele{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;animation:telefade .8s 5s forwards}
+.tele path{fill:none;stroke:#fff;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 2px rgba(0,0,0,.75));stroke-dasharray:1;stroke-dashoffset:1;animation:teledraw .25s ease-out forwards}
+.tele text{fill:#fff;stroke:#000;stroke-width:9;paint-order:stroke;font:700 92px "Marker Felt","Chalkboard SE","Comic Sans MS",cursive;text-anchor:middle;opacity:0;animation:telepop .25s forwards}
+/* The pen's shapes are paths too: keep them solid, not drawn on like the chalk lines. */
+.tele .pen{opacity:0;animation:telepop .25s forwards}
+.tele .pen path{fill:#111;stroke:none;stroke-dasharray:none;stroke-dashoffset:0;animation:none}
+@keyframes teledraw{to{stroke-dashoffset:0}}
+@keyframes telepop{to{opacity:1}}
+@keyframes telefade{to{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.tele{animation:none}.tele path{animation:none;stroke-dashoffset:0}.tele text,.tele .pen{animation:none;opacity:1}}

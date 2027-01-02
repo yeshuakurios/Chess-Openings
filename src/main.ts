@@ -1,3 +1,4 @@
+import { brief } from './brief';
 import './style.css';
 import { registerSW } from 'virtual:pwa-register';
 import { openings, findOpening, findVariation, key } from './content.ts';
@@ -416,14 +417,14 @@ function openingPage(o: Opening) {
   <main class="page opening-page"><div class="row between head"><a class="back" data-goback href="#/" aria-label="Openings">←</a><h1>${esc(o.name)}</h1>
     <button class="pill shelve" type="button" id="shelve" aria-pressed="${isShelved(o.id)}" aria-label="${isShelved(o.id) ? 'Bring back' : 'Save for later'}"><svg viewBox="0 0 24 24" width="22" height="22" fill="${isShelved(o.id) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button></div>
     ${o.goal.board && goalVariation(o) ? '<div class="board-wrap hero"><div id="goal-board" class="cg-wrap"></div></div>' : ''}
-    <details class="more"><summary>Goal</summary><p>${esc(o.summary)}</p><h3>${esc(o.goal.title)}</h3><p>${esc(o.goal.text)}</p><ul>${o.goal.plans.map(p => `<li>${esc(p)}</li>`).join('')}</ul></details>
+    <details class="more"><summary>Goal</summary><h3>${esc(o.goal.title)}</h3><ul>${o.goal.plans.map(p => `<li>${esc(p)}</li>`).join('')}</ul></details>
     <div class="lines">
     ${order.map(i => {
       const v = o.variations[i], m = masteryOf(o, v), ply = branch[i];
       return `<div class="linecard ${lineState(o, v)}">
         <span class="fork">${moveLabel(ply, v.moves[ply].san)}</span>
         <a href="${href('practice', o.id, v.id)}" aria-label="Practice ${esc(v.name)}"><span class="mini"><span id="line-board-${i}" class="cg-wrap"></span></span><b>${esc(v.name.replace(/\s*\([^)]*\)\s*$/, ''))}${checkOf(o, v)}</b></a>
-        <details class="more"><summary aria-label="About ${esc(v.name)}">i</summary><h3>${esc(v.name)}</h3><p>${esc(v.strategy)}</p>
+        <details class="more"><summary aria-label="About ${esc(v.name)}">i</summary><h3>${esc(v.name)}</h3><p>${esc(brief(v.strategy))}</p>
           ${lineReach(o, v) !== undefined ? `<p class="muted">${esc(reachText(lineReach(o, v)))}</p>` : ''}
           <p class="muted">${m.level}. ${m.hint}</p>${viewFold('lv-' + i)}</details>
       </div>`;

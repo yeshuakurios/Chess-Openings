@@ -8,10 +8,10 @@
     "title": "Fianchetto the bishop, let White build, then strike the center",
     "text": "Black skips the usual central pawn moves. The king-side bishop goes to the long diagonal behind a pawn, the pieces come out in a flexible way, and Black castles early. White often builds a large pawn center in reply, and Black's plan is to attack that center from the side with pawn breaks and the long-range bishop.",
     "plans": [
-      "Push the g-pawn one step to open the long diagonal and put the king-side bishop there.",
-      "Develop the king-side knight and a modest center pawn, then castle early.",
-      "Let White build the center, then hit it with a side pawn or a central pawn break at the right moment.",
-      "Keep the long-diagonal bishop as your best piece. Only put a pawn in its way when that pawn is fighting for the center, and expect the diagonal to reopen later."
+      "Bishop on the long diagonal",
+      "Knight out, castle early",
+      "Let White build, then strike",
+      "Keep that bishop strong"
     ],
     "board": {
       "variation": "e4-classical",
