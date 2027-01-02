@@ -413,3 +413,10 @@ h1,h2,.title b,.modebtn,.playcard strong,.hype,.rank b,.summary .big-num{font-fa
 @keyframes telepop{to{opacity:1}}
 @keyframes telefade{to{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.tele{animation:none}.tele path{animation:none;stroke-dashoffset:0}.tele text,.tele .pen{animation:none;opacity:1}}
+/* board labels: inside their own squares (ranks were 2px above) and above the pieces */
+.cg-wrap coords{z-index:3;pointer-events:none}
+.cg-wrap coords.ranks{top:0}
+/* file letters sit in the empty bottom-right corner, outlined so they read on any piece or square */
+.cg-wrap coords.files{text-align:right}
+.cg-wrap coords.files coord{padding-right:2px;box-sizing:border-box}
+.cg-wrap coords{opacity:1;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 0 3px #fff}

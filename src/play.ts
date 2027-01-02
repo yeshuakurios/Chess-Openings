@@ -19,6 +19,15 @@ import type { Mistake, Move, Opening, Variation } from './types.ts';
 
 export const START_EVAL = 0.2;
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));
+/** A pause the player can cut short by tapping the board. That tap is swallowed, so it can never count as a move. */
+const pause = (board: Board, ms: number) => new Promise<void>(res => {
+  const wrap = board.cg.state.dom.elements.wrap, el = wrap.closest<HTMLElement>('.board-wrap') ?? wrap;
+  const events = ['touchstart', 'mousedown'] as const;
+  const done = () => { clearTimeout(timer); events.forEach(n => el.removeEventListener(n, skip, true)); res(); };
+  const skip = (e: Event) => { e.preventDefault(); e.stopPropagation(); done(); };
+  const timer = setTimeout(done, ms);
+  events.forEach(n => el.addEventListener(n, skip, { capture: true, passive: false }));
+});
 
 export interface Ui { board: HTMLElement; hint: HTMLButtonElement; prev: HTMLButtonElement; fwd: HTMLButtonElement; resume?: HTMLButtonElement; why?: HTMLButtonElement; flag?: HTMLButtonElement; ask?: HTMLButtonElement; paste?: HTMLButtonElement }
 
@@ -92,12 +101,12 @@ export async function showMistake(board: Board, fen: string, x: Mistake, stopped
   const head = `<b>${x.san} isn't part of this line.</b>`;
   board.lock(); board.clearArrow();
   setMessage(`${head}<br>Watch what happens.`);
-  await wait(550);
+  await pause(board, 550);
   for (const san of [x.san, ...x.line]) {
     if (stopped()) return false;
     const mv = c.move(san);
     board.show(c, [mv.from as Key, mv.to as Key]);
-    await wait(san === x.san ? 800 : 900);
+    await pause(board, san === x.san ? 800 : 900);
   }
   if (typeof x.eval === 'number') setEval(x.eval);
   setMessage(`<b>${x.san}${x.mark ?? '?'}</b> ${x.text}`); // the head already said it; keep the card for the lesson
@@ -163,7 +172,7 @@ export function playLine(ui: Ui, o: Opening, v: Variation, opts: { stopped: () =
       if (opts.stopped()) return;
       busy = true; syncArrows();
       while (idx < v.moves.length && chess.turn() !== user) {
-        board.show(chess, last); await wait(o.id === 'modern-defence' && idx ? 1600 : 450); if (opts.stopped()) return;
+        board.show(chess, last); await pause(board, o.id === 'modern-defence' && idx ? 1600 : 450); if (opts.stopped()) return;
         apply(v.moves[idx].san);
       }
       busy = false;
