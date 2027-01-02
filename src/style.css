@@ -306,6 +306,8 @@ h1,h2,.title b,.modebtn,.playcard strong,.hype,.rank b,.summary .big-num{font-fa
 .msg.has-head:not(.open)>.stat~.stat{display:none}
 .msg::after{content:"i";position:absolute;right:10px;top:22px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--neon);color:var(--neon);font:700 14px/21px system-ui;text-align:center}
 .msg.open{height:auto;max-height:52vh;overflow-y:auto;border-color:var(--neon);box-shadow:0 18px 40px rgba(0,0,0,.7)}
+.msg:not(.open) .deep{display:none}
+.msg .deep{margin-top:8px;font-size:15.5px;line-height:1.45}
 .msg .vs{color:#9fe8bd}.msg .stat{color:var(--muted)}
 .msg.done{background:#0b2416;border-color:var(--neon)}
 .eval{height:16px;margin:8px 12px}#eval-label{line-height:16px;font-size:11px}

@@ -7,7 +7,7 @@ export interface PlanBoard { ply: number; shapes: Shape[] }
 export interface MoveStats { total: number; n: number; w: number; d: number; b: number; alts?: { san: string; n: number }[] }
 export interface Mistake { san: string; line: string[]; text: string; eval?: number }
 export interface Versus { line: string; text: string }
-export interface Move { san: string; note: string; eval?: number; why?: Record<string, string>; mistakes?: Mistake[]; versus?: Versus[]; caps?: Alt[]; stats?: MoveStats; shapes?: Shape[]; narration?: string }
+export interface Move { san: string; note: string; deep?: string; eval?: number; why?: Record<string, string>; mistakes?: Mistake[]; versus?: Versus[]; caps?: Alt[]; stats?: MoveStats; shapes?: Shape[]; narration?: string }
 export interface PlanStep { text: string; shapes: Shape[] }
 export interface Variation { id: string; name: string; strategy: string; board?: PlanBoard; plan?: { steps: PlanStep[] }; narration?: string; moves: Move[] }
 export interface Opening {

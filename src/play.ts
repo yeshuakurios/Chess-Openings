@@ -75,7 +75,7 @@ function wireFlag(btn: HTMLButtonElement | undefined, k: string, ply: () => numb
 
 /** The move's note, then (after the answer is known) how it differs from the same spot in a sibling line. */
 export function noteWithVersus(m: Move): string {
-  return m.note + (m.versus?.length ? m.versus.map(x => `<div class="vs">${esc(x.text)}</div>`).join('') : '');
+  return m.note + (m.versus?.length ? m.versus.map(x => `<div class="vs">${esc(x.text)}</div>`).join('') : '') + (m.deep ? `<div class="deep">${esc(m.deep)}</div>` : '');
 }
 
 /** The line's note plus, when the owner pasted one back from Claude, that explanation (only shown after the move is known, in Learn, Practice and Drill). */
