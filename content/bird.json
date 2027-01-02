@@ -8,10 +8,10 @@
     "title": "Take control of the key central square",
     "text": "White's side pawn and a knight both watch the square in front of Black's central pawns, and the bishop soon joins them from the long diagonal. Meanwhile White tucks the king away early and keeps a solid, compact setup. From that safe base White decides when to break open the center.",
     "plans": [
-      "Use the side pawn and a knight to control the key central square (marked on the board).",
-      "Put the bishop on the long diagonal so it also eyes that square and the far corner.",
-      "Castle early and keep the pawns in front of the king solid.",
-      "Once the pieces are out, break open the center with a central pawn push, or plant a knight on the key square."
+      "Control the key square",
+      "Bishop on the long diagonal",
+      "Castle early, stay solid",
+      "Then break in the center"
     ],
     "board": {
       "variation": "main-d5",
