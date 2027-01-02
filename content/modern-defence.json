@@ -66,7 +66,7 @@
       "moves": [
         {
           "san": "e4",
-          "note": "White takes the center.",
+          "note": "White takes space and opens lines.",
           "eval": 0.3,
           "stats": {
             "total": 445454883,
@@ -93,11 +93,12 @@
               }
             ]
           },
-          "narration": "White opens by grabbing space in the center with the king's pawn. It is the most popular first move in chess, and Black's setup is built to meet it."
+          "narration": "White opens by grabbing space in the center with the king's pawn. It is the most popular first move in chess, and Black's setup is built to meet it.",
+          "deep": "The king pawn claims central squares and frees the queen and king's bishop. It also gives Black something fixed to aim at: a pawn on e4 can be attacked by pieces and pawns, while your own centre pawns are still at home and can choose where to go later."
         },
         {
           "san": "g6",
-          "note": "Prepare the bishop for the long diagonal. Few players at this level know how to meet it.",
+          "note": "Prepare the bishop for the long diagonal.",
           "eval": 0.7,
           "stats": {
             "total": 296940262,
@@ -106,11 +107,12 @@
             "d": 216471,
             "b": 2540291
           },
-          "narration": "Here is the signature move. The g-pawn steps up one square, which opens the diagonal for the king's bishop. It looks odd, but few players at this level have faced it, so you will know more than your opponent."
+          "narration": "Here is the signature move. The g-pawn steps up one square, which opens the diagonal for the king's bishop. It looks odd, but few players at this level have faced it, so you will know more than your opponent.",
+          "deep": "You give White the centre on purpose. The bishop will work from the side, so White's pawns cannot easily reach it early. The price is space: White moves first into the middle, and you must challenge it with a pawn break later. Sitting still is not enough."
         },
         {
           "san": "d4",
-          "note": "White builds a big center.",
+          "note": "White builds the ideal two-pawn centre.",
           "eval": 0.6,
           "stats": {
             "total": 5340632,
@@ -137,11 +139,12 @@
               }
             ]
           },
-          "narration": "White builds the big center, with pawns on d4 and e4. Do not worry, this is exactly what the setup invites. Those pawns need defending, and they are what Black will aim at later."
+          "narration": "White builds the big center, with pawns on d4 and e4. Do not worry, this is exactly what the setup invites. Those pawns need defending, and they are what Black will aim at later.",
+          "deep": "Two pawns side by side control c5, d5, e5 and f5, which keeps your pieces off those squares. A big centre is also a duty: White must keep it defended, and once one of these pawns is forced to advance, the squares it leaves behind become yours."
         },
         {
           "san": "Bg7",
-          "note": "The bishop takes the long diagonal.",
+          "note": "The bishop takes aim at d4.",
           "eval": 0.7,
           "stats": {
             "total": 2241771,
@@ -162,11 +165,12 @@
               "eval": 0.9
             }
           ],
-          "narration": "The bishop lands on the long diagonal, pointing at the center and the far corner of the board. Most of Black's play comes from this one piece. A common slip here is knight to c6, hitting the d4 pawn. It is not a blunder, but White just plays d5, the knight has to move again, and White gains space and a tempo."
+          "narration": "The bishop lands on the long diagonal, pointing at the center and the far corner of the board. Most of Black's play comes from this one piece. A common slip here is knight to c6, hitting the d4 pawn. It is not a blunder, but White just plays d5, the knight has to move again, and White gains space and a tempo.",
+          "deep": "From g7 the bishop looks straight at d4, so White's centre is under watch from the start. You have not yet decided where your other pawns and knights go. That is the strength of this setup: you can wait to see White's setup and then pick the break that hurts it most."
         },
         {
           "san": "Nc3",
-          "note": "White develops a knight.",
+          "note": "White guards e4 and keeps the centre broad.",
           "eval": 0.6,
           "stats": {
             "total": 1705991,
@@ -193,11 +197,12 @@
               }
             ]
           },
-          "narration": "White develops the queen's knight. It supports the e-pawn and brings another piece into the game."
+          "narration": "White develops the queen's knight. It supports the e-pawn and brings another piece into the game.",
+          "deep": "The knight protects e4 and watches d5. Standing in front of the c-pawn, it means White cannot use c3 to support d4 for now. That matters: d4 is the square your g7 bishop is pointing at, so the centre is strong but has one less pawn helper than it could have."
         },
         {
           "san": "d6",
-          "note": "Make room for the knight and keep your options open.",
+          "note": "Stop e5 for now and open the c8 bishop.",
           "eval": 0.7,
           "caps": [
             {
@@ -225,11 +230,12 @@
               "eval": 1.2
             }
           ],
-          "narration": "A quiet move with a purpose. The d-pawn steps up one square, which keeps the position flexible and covers the e5 square. A common slip is to play the knight to f6 right away. Then White pushes the e-pawn, the knight is driven back, and White has more space."
+          "narration": "A quiet move with a purpose. The d-pawn steps up one square, which keeps the position flexible and covers the e5 square. A common slip is to play the knight to f6 right away. Then White pushes the e-pawn, the knight is driven back, and White has more space.",
+          "deep": "The pawn takes control of e5, so White's e-pawn gains little by pushing up to shut in your g7 bishop. It also lets the c8 bishop out. It is modest on purpose: you keep both central breaks and queen-side expansion available, and you commit to none of them yet."
         },
         {
           "san": "Nf3",
-          "note": "White develops.",
+          "note": "White develops and supports d4.",
           "eval": 0.6,
           "stats": {
             "total": 124320,
@@ -256,11 +262,12 @@
               }
             ]
           },
-          "narration": "White develops the second knight. It covers the center and gets ready for castling."
+          "narration": "White develops the second knight. It covers the center and gets ready for castling.",
+          "deep": "The knight adds a defender to d4 and covers e5, while clearing the way for White's king to leave the centre. It is the calm choice: White keeps the f-pawn at home, so the centre is solid rather than aggressive, and you get time to finish developing before picking a break."
         },
         {
           "san": "Nf6",
-          "note": "Hit the e-pawn and develop.",
+          "note": "Develop with an attack on e4.",
           "eval": 0.7,
           "caps": [
             {
@@ -290,11 +297,12 @@
               "eval": 1.3
             }
           ],
-          "narration": "Now the knight comes out and attacks the e-pawn, so White has to respond. A tempting but poor idea here is to open the center at once with e5. After the trades, the queens come off with check, Black's king can no longer castle, and White's pieces are ahead."
+          "narration": "Now the knight comes out and attacks the e-pawn, so White has to respond. A tempting but poor idea here is to open the center at once with e5. After the trades, the queens come off with check, Black's king can no longer castle, and White's pieces are ahead.",
+          "deep": "The knight hits e4, which only the c3 knight defends, so White must stay alert. It also clears your back rank for the king. The cost is that your g7 bishop is blocked by its own knight for now; that is temporary, because the knight can move once a break is ready."
         },
         {
           "san": "Be2",
-          "note": "White defends the e-pawn by developing.",
+          "note": "White develops quietly, ready to get the king safe.",
           "eval": 0.5,
           "stats": {
             "total": 775792,
@@ -321,11 +329,12 @@
               }
             ]
           },
-          "narration": "White defends the e-pawn by developing the bishop. It is also a step toward castling."
+          "narration": "White defends the e-pawn by developing the bishop. It is also a step toward castling.",
+          "deep": "A restrained square. On e2 the bishop stays out of the way of White's own pawns and is hard to harass, but it attacks nothing of yours. White is not going for a quick king attack here; the game will be about who uses the centre better, and you have time to organise."
         },
         {
           "san": "O-O",
-          "note": "Castle early.",
+          "note": "King to safety before the centre opens.",
           "eval": 0.7,
           "caps": [
             {
@@ -355,11 +364,12 @@
               "eval": 2.7
             }
           ],
-          "narration": "Black castles, and the king is safe behind the bishop on the long diagonal. Again, resist the urge to play e5 right now. With the pieces not ready, White simply wins that pawn."
+          "narration": "Black castles, and the king is safe behind the bishop on the long diagonal. Again, resist the urge to play e5 right now. With the pieces not ready, White simply wins that pawn.",
+          "deep": "Your king sits behind the g7 bishop and the f6 knight, and the rook comes toward the middle. This comes first because your counterplay means opening the centre, and an open centre punishes a king left on e8. With this done, every pawn break becomes safer for you."
         },
         {
           "san": "O-O",
-          "note": "White castles.",
+          "note": "White finishes the basic setup.",
           "eval": 0.4,
           "stats": {
             "total": 19044,
@@ -386,11 +396,12 @@
               }
             ]
           },
-          "narration": "White castles as well. Both kings are safe, development is nearly done, and the real middlegame battle is about to begin."
+          "narration": "White castles as well. Both kings are safe, development is nearly done, and the real middlegame battle is about to begin.",
+          "deep": "White's king leaves the centre and the rooks connect soon. The position is a fair trade: White has more room, you have no weaknesses. White's likely ideas are to hold the two central pawns, gain space on the queen side, or push a central pawn when your pieces are poorly placed."
         },
         {
           "san": "c6",
-          "note": "Stay flexible: this prepares a central break or queen-side expansion.",
+          "note": "Guard b5 and d5 and keep breaks ready.",
           "eval": 0.6,
           "caps": [
             {
@@ -406,7 +417,8 @@
             "d": 35,
             "b": 439
           },
-          "narration": "And here is the flexible move, c6. It prepares a central break with the d-pawn or the e-pawn, and it gives Black room to expand on the queen-side. From here the plan is yours: choose a break, prepare it, and strike before White's space becomes an attack. When the center opens, that bishop on the long diagonal comes alive."
+          "narration": "And here is the flexible move, c6. It prepares a central break with the d-pawn or the e-pawn, and it gives Black room to expand on the queen-side. From here the plan is yours: choose a break, prepare it, and strike before White's space becomes an attack. When the center opens, that bishop on the long diagonal comes alive.",
+          "deep": "A small move with several jobs. Both d5 and b5 are now guarded by a pawn, so a White knight landing there can be taken. It prepares a d-pawn advance or queen-side expansion with the b-pawn, and gives your queen a home on c7. You accept a little less space in return for choosing the moment to strike."
         }
       ],
       "narration": "Now the line itself. White plays the classical setup, with pawns on e4 and d4, both knights out, a bishop developed, and a castled king. Black answers in the same calm way. After that, the middlegame is a fight about White's center. Do not be passive, because White's space can turn into a king-side attack if you wait too long. Choose a pawn break, either the d-pawn or the e-pawn, prepare it, and play it. Once pawns come off, the long-diagonal bishop wakes up.",
@@ -486,7 +498,7 @@
       "moves": [
         {
           "san": "e4",
-          "note": "White takes the center.",
+          "note": "White takes space and opens lines.",
           "eval": 0.3,
           "stats": {
             "total": 445454883,
@@ -512,7 +524,8 @@
                 "n": 8018742
               }
             ]
-          }
+          },
+          "deep": "The king pawn claims central squares and frees the queen and king's bishop. It also gives Black something fixed to aim at: a pawn on e4 can be attacked by pieces and pawns, while your own centre pawns are still at home and can choose where to go later."
         },
         {
           "san": "g6",
@@ -524,11 +537,12 @@
             "w": 2597007,
             "d": 216471,
             "b": 2540291
-          }
+          },
+          "deep": "You give White the centre on purpose. The bishop will work from the side, so White's pawns cannot easily reach it early. The price is space: White moves first into the middle, and you must challenge it with a pawn break later. Sitting still is not enough."
         },
         {
           "san": "d4",
-          "note": "White builds a big center.",
+          "note": "White builds the ideal two-pawn centre.",
           "eval": 0.7,
           "stats": {
             "total": 5340632,
@@ -554,11 +568,12 @@
                 "n": 212953
               }
             ]
-          }
+          },
+          "deep": "Two pawns side by side control c5, d5, e5 and f5, which keeps your pieces off those squares. A big centre is also a duty: White must keep it defended, and once one of these pawns is forced to advance, the squares it leaves behind become yours."
         },
         {
           "san": "Bg7",
-          "note": "The bishop takes the long diagonal.",
+          "note": "The bishop takes aim at d4.",
           "eval": 0.6,
           "stats": {
             "total": 2241771,
@@ -578,11 +593,12 @@
               "text": "Not a blunder, but wasted time: the knight attacks d4, yet d5 kicks it away and White gains space and a tempo.",
               "eval": 0.8
             }
-          ]
+          ],
+          "deep": "From g7 the bishop looks straight at d4, so White's centre is under watch from the start. You have not yet decided where your other pawns and knights go. That is the strength of this setup: you can wait to see White's setup and then pick the break that hurts it most."
         },
         {
           "san": "Nc3",
-          "note": "White develops a knight.",
+          "note": "White guards e4 and keeps the centre broad.",
           "eval": 0.7,
           "stats": {
             "total": 1705991,
@@ -608,11 +624,12 @@
                 "n": 52597
               }
             ]
-          }
+          },
+          "deep": "The knight protects e4 and watches d5. Standing in front of the c-pawn, it means White cannot use c3 to support d4 for now. That matters: d4 is the square your g7 bishop is pointing at, so the centre is strong but has one less pawn helper than it could have."
         },
         {
           "san": "d6",
-          "note": "Make room for the knight and keep your options open.",
+          "note": "Stop e5 for now and open the c8 bishop.",
           "eval": 0.6,
           "caps": [
             {
@@ -639,11 +656,12 @@
               "text": "Hitting the e-pawn too early lets White gain a tempo with e5: your knight is driven back and White has more space.",
               "eval": 1.3
             }
-          ]
+          ],
+          "deep": "The pawn takes control of e5, so White's e-pawn gains little by pushing up to shut in your g7 bishop. It also lets the c8 bishop out. It is modest on purpose: you keep both central breaks and queen-side expansion available, and you commit to none of them yet."
         },
         {
           "san": "f4",
-          "note": "White adds a third center pawn. It looks strong but loosens White's king.",
+          "note": "The Austrian Attack: a third centre pawn.",
           "eval": 0.7,
           "stats": {
             "total": 124320,
@@ -669,11 +687,12 @@
                 "n": 5451
               }
             ]
-          }
+          },
+          "deep": "White claims more space with f4. The f-pawn does not defend e4, and f3 is no longer available to support that pawn. The move also loosens the diagonal toward White's king and spends a move on a pawn, so Black can develop and challenge the centre."
         },
         {
           "san": "Nf6",
-          "note": "Attack the e-pawn.",
+          "note": "Develop and hit e4 at once.",
           "eval": 0.6,
           "caps": [
             {
@@ -688,11 +707,12 @@
             "w": 1782,
             "d": 123,
             "b": 1499
-          }
+          },
+          "deep": "You make White decide how to look after e4 before the attack gets going. If the e-pawn runs forward to e5, your knight can drop back to d7 and you then hit the advanced pawns; the engine calls that level. Your king can go to safety next turn if nothing better comes up."
         },
         {
           "san": "Nf3",
-          "note": "White develops.",
+          "note": "White develops and covers e5 and d4.",
           "eval": 0.6,
           "stats": {
             "total": 40328,
@@ -718,11 +738,12 @@
                 "n": 1100
               }
             ]
-          }
+          },
+          "deep": "The knight supports both central dark squares but White's king has not left the centre yet, and several pieces are still at home. This is the moment to challenge the centre, because a wide centre is weakest before the king behind it is safe."
         },
         {
           "san": "c5",
-          "note": "Strike at the center right away, before White castles.",
+          "note": "Strike the base of the centre now.",
           "eval": 0.6,
           "caps": [
             {
@@ -737,11 +758,12 @@
             "w": 308,
             "d": 22,
             "b": 255
-          }
+          },
+          "deep": "The side pawn attacks d4, and your g7 bishop and f6 knight are already in position to profit if lines open. The point of the timing is that White's king is still in the middle. The price: if White pushes past with the d-pawn, the game closes and you must then attack that new chain."
         },
         {
           "san": "dxc5",
-          "note": "White takes the pawn.",
+          "note": "White takes, giving up the d4 pawn's grip.",
           "eval": 0.5,
           "stats": {
             "total": 776,
@@ -767,11 +789,12 @@
                 "n": 52
               }
             ]
-          }
+          },
+          "deep": "White grabs material but the centre loses its d-pawn, so your g7 bishop's diagonal toward c3 will be stronger once your f6 knight moves. Rather than recapture at once, look for a way to win the pawn back that also makes a threat."
         },
         {
           "san": "Qa5",
-          "note": "Pin the knight against the king and win the pawn back.",
+          "note": "Pin the c3 knight and hit c5.",
           "eval": 0.6,
           "caps": [
             {
@@ -811,11 +834,12 @@
               "text": "Recapturing with the pawn lets the queens come off with check. You cannot castle any more and White threatens f7 with the knight.",
               "eval": 3.2
             }
-          ]
+          ],
+          "deep": "The queen does two things: it pins the knight to White's king, so e4 loses its defender, and it eyes the pawn on c5. White cannot easily keep the extra pawn and must first deal with the threat to e4. Bringing the queen out early is fine here because White has no easy way to chase it."
         },
         {
           "san": "Bd3",
-          "note": "White develops.",
+          "note": "White guards e4 and prepares to tuck the king away.",
           "eval": 0.5,
           "stats": {
             "total": 35,
@@ -841,11 +865,12 @@
                 "n": 2
               }
             ]
-          }
+          },
+          "deep": "The bishop replaces the pinned knight as the defender of e4 and clears the king side. White gives up on holding the extra pawn. In return White hopes for a lead in development and an attack with the f-pawn and e-pawn, so you should finish developing quickly and not wander further."
         },
         {
           "san": "Qxc5",
-          "note": "Material is level and White's center is down to two pawns.",
+          "note": "Pawn back: White's centre is down to two pawns.",
           "eval": 0.5,
           "caps": [
             {
@@ -885,7 +910,8 @@
               "text": "The e4 pawn is guarded by the bishop and the knight, so this just gives a knight for a pawn.",
               "eval": 4.6
             }
-          ]
+          ],
+          "deep": "Material is even and you have traded your c-pawn for White's d-pawn, which leaves you an extra central pawn. The queen on c5 sits on an active diagonal and White will likely spend time pushing it back. Your targets are e4 and the dark squares; your task is king safety and quick development."
         }
       ],
       "plan": {
@@ -963,7 +989,7 @@
       "moves": [
         {
           "san": "e4",
-          "note": "White takes the center.",
+          "note": "White takes space and opens lines.",
           "eval": 0.3,
           "stats": {
             "total": 445454883,
@@ -989,7 +1015,8 @@
                 "n": 8018742
               }
             ]
-          }
+          },
+          "deep": "The king pawn claims central squares and frees the queen and king's bishop. It also gives Black something fixed to aim at: a pawn on e4 can be attacked by pieces and pawns, while your own centre pawns are still at home and can choose where to go later."
         },
         {
           "san": "g6",
@@ -1001,11 +1028,12 @@
             "w": 2597007,
             "d": 216471,
             "b": 2540291
-          }
+          },
+          "deep": "You give White the centre on purpose. The bishop will work from the side, so White's pawns cannot easily reach it early. The price is space: White moves first into the middle, and you must challenge it with a pawn break later. Sitting still is not enough."
         },
         {
           "san": "d4",
-          "note": "White builds a big center.",
+          "note": "White builds the ideal two-pawn centre.",
           "eval": 0.7,
           "stats": {
             "total": 5340632,
@@ -1031,11 +1059,12 @@
                 "n": 212953
               }
             ]
-          }
+          },
+          "deep": "Two pawns side by side control c5, d5, e5 and f5, which keeps your pieces off those squares. A big centre is also a duty: White must keep it defended, and once one of these pawns is forced to advance, the squares it leaves behind become yours."
         },
         {
           "san": "Bg7",
-          "note": "The bishop takes the long diagonal.",
+          "note": "The bishop takes aim at d4.",
           "eval": 0.7,
           "stats": {
             "total": 2241771,
@@ -1055,11 +1084,12 @@
               "text": "Not a blunder, but wasted time: the knight attacks d4, yet d5 kicks it away and White gains space and a tempo.",
               "eval": 0.8
             }
-          ]
+          ],
+          "deep": "From g7 the bishop looks straight at d4, so White's centre is under watch from the start. You have not yet decided where your other pawns and knights go. That is the strength of this setup: you can wait to see White's setup and then pick the break that hurts it most."
         },
         {
           "san": "c4",
-          "note": "White adds the c-pawn for even more space.",
+          "note": "Three central pawns: maximum space.",
           "eval": 0.5,
           "stats": {
             "total": 1705991,
@@ -1085,11 +1115,12 @@
                 "n": 87793
               }
             ]
-          }
+          },
+          "deep": "With c4 White controls d5 firmly and claims the whole middle. This leads into King's Indian territory. The drawback is that more space means more squares to guard, above all d4: with the c-pawn and e-pawn both advanced, no pawn supports it, and your bishop, knights and pawns can gang up on it."
         },
         {
           "san": "d6",
-          "note": "Keep a solid base for your pieces.",
+          "note": "Hold e5 under control before developing.",
           "eval": 0.5,
           "caps": [
             {
@@ -1104,11 +1135,12 @@
             "w": 13878,
             "d": 1024,
             "b": 14561
-          }
+          },
+          "deep": "The pawn stops White's e-pawn from rolling forward and prepares your own e-pawn break against d4. It opens the c8 bishop too. You are not contesting space yet; you are building the springboard. Once your pieces are out, a well-timed central push turns White's wide centre into a target."
         },
         {
           "san": "Nc3",
-          "note": "White develops a knight.",
+          "note": "White reinforces d5 and e4.",
           "eval": 0.6,
           "stats": {
             "total": 60601,
@@ -1134,11 +1166,12 @@
                 "n": 2860
               }
             ]
-          }
+          },
+          "deep": "The natural square: the knight supports the centre and keeps an eye on d5, the square your pawns would most like to use. It does nothing extra for d4. With the c-pawn already advanced, d4 can only be held by pieces, and that is why your play is aimed at it and the dark squares around it."
         },
         {
           "san": "Nf6",
-          "note": "Attack the e-pawn.",
+          "note": "Develop and put the question to e4.",
           "eval": 0.5,
           "caps": [
             {
@@ -1153,11 +1186,12 @@
             "w": 7218,
             "d": 484,
             "b": 6904
-          }
+          },
+          "deep": "The knight attacks e4 and watches d5 and h5, and your king can leave the centre next. White now has to show a setup: a piece or a pawn must look after e4, and each choice gives something up. Your break with the e-pawn is close, aimed at d4, so count the captures before playing it."
         },
         {
           "san": "f3",
-          "note": "White protects the e-pawn and keeps the option of castling either side.",
+          "note": "The Sämisch idea: lock e4 down.",
           "eval": 0.3,
           "stats": {
             "total": 168636,
@@ -1183,11 +1217,12 @@
                 "n": 11364
               }
             ]
-          }
+          },
+          "deep": "The pawn makes e4 solid and takes g4 away from your pieces, and White can later push the g-pawn and h-pawn for an attack. The costs: the g1 knight loses its best square, and the dark squares on White's king side become slightly weaker. Development is slower, so you have time."
         },
         {
           "san": "O-O",
-          "note": "Castle early. The king is safe.",
+          "note": "Get the king out before breaking the centre.",
           "eval": 0.3,
           "caps": [
             {
@@ -1202,11 +1237,12 @@
             "w": 2930,
             "d": 243,
             "b": 2883
-          }
+          },
+          "deep": "The king is safe and the f8 rook is ready to support play in the middle. White has chosen a slow, solid setup, so there is time to secure your king first. Next you want to press d4, using a knight or a side pawn, and make White spend moves defending rather than starting a king-side pawn storm."
         },
         {
           "san": "Be3",
-          "note": "White develops the bishop.",
+          "note": "White props up d4.",
           "eval": 0.3,
           "stats": {
             "total": 7710,
@@ -1232,11 +1268,12 @@
                 "n": 524
               }
             ]
-          }
+          },
+          "deep": "The bishop adds a defender to d4 and looks toward c5, while keeping the queen's path open to d2. That pair can aim for a bishop trade on h6, removing your best defender and attacker. Keep that in mind: your counterplay should arrive before White's king-side pawns do."
         },
         {
           "san": "Nc6",
-          "note": "Pressure the d-pawn.",
+          "note": "Pile pressure on d4.",
           "eval": 0.6,
           "caps": [
             {
@@ -1251,7 +1288,8 @@
             "w": 198,
             "d": 10,
             "b": 192
-          }
+          },
+          "deep": "The knight joins the bishop in aiming at d4 and supports an e-pawn break. If White pushes the d-pawn, the knight can jump to e5 and your bishop's diagonal gains a target. It can also back queen-side play with the a-pawn and b-pawn. The cost: your c-pawn is blocked by your own knight for now."
         }
       ],
       "plan": {
@@ -1324,7 +1362,7 @@
       "moves": [
         {
           "san": "e4",
-          "note": "White takes the center.",
+          "note": "White takes space and opens lines.",
           "eval": 0.3,
           "stats": {
             "total": 445454883,
@@ -1350,7 +1388,8 @@
                 "n": 8018742
               }
             ]
-          }
+          },
+          "deep": "The king pawn claims central squares and frees the queen and king's bishop. It also gives Black something fixed to aim at: a pawn on e4 can be attacked by pieces and pawns, while your own centre pawns are still at home and can choose where to go later."
         },
         {
           "san": "g6",
@@ -1362,11 +1401,12 @@
             "w": 2597007,
             "d": 216471,
             "b": 2540291
-          }
+          },
+          "deep": "You give White the centre on purpose. The bishop will work from the side, so White's pawns cannot easily reach it early. The price is space: White moves first into the middle, and you must challenge it with a pawn break later. Sitting still is not enough."
         },
         {
           "san": "Bc4",
-          "note": "White develops the bishop toward your king side.",
+          "note": "White eyes f7 and waits with the d-pawn.",
           "eval": 0.3,
           "stats": {
             "total": 5340632,
@@ -1392,11 +1432,12 @@
                 "n": 212953
               }
             ]
-          }
+          },
+          "deep": "The bishop takes its most active square, pointing at f7, and watches d5. It is a developing move, not yet a threat, because your king guards f7 and would simply take a lone bishop there. White has not committed the centre, so you get an easy game: finish your normal setup, and hit the bishop with a central pawn when it suits you."
         },
         {
           "san": "Bg7",
-          "note": "The bishop still takes the long diagonal.",
+          "note": "Stick to the plan: the bishop goes to g7.",
           "eval": 0.4,
           "stats": {
             "total": 599018,
@@ -1404,11 +1445,12 @@
             "w": 204295,
             "d": 14674,
             "b": 207477
-          }
+          },
+          "deep": "The bishop controls the long diagonal and prepares quick king safety. Nothing White has done requires a change. Against a bishop on c4 your later ideas are pawn moves that gain time on it or close its diagonal, so keep the c-pawn, d-pawn and e-pawn flexible until you see where White's centre goes."
         },
         {
           "san": "Nf3",
-          "note": "White develops.",
+          "note": "White develops and watches e5 and d4.",
           "eval": 0.2,
           "stats": {
             "total": 426106,
@@ -1434,11 +1476,12 @@
                 "n": 23461
               }
             ]
-          }
+          },
+          "deep": "The knight takes central squares and gets White nearer to king safety. It also stands where a centre with the c-pawn and d-pawn could follow. There is no threat against you yet. Use the free move to shore up your own centre, so that White gains little by pushing at you."
         },
         {
           "san": "d6",
-          "note": "Solid and flexible.",
+          "note": "Secure e5 and free the c8 bishop.",
           "eval": 0.5,
           "caps": [
             {
@@ -1453,11 +1496,12 @@
             "w": 56307,
             "d": 4281,
             "b": 55258
-          }
+          },
+          "deep": "The pawn stops White's e-pawn from pushing with effect and stops the f3 knight from using e5. It opens your queen-side bishop, which may go to g4 to pin that knight. The small cost is that your own d-pawn needs a second move if you later want it further forward."
         },
         {
           "san": "d3",
-          "note": "White chooses a slow setup.",
+          "note": "A slow setup: White supports e4 and c4.",
           "eval": 0.1,
           "stats": {
             "total": 196456,
@@ -1483,11 +1527,12 @@
                 "n": 19956
               }
             ]
-          }
+          },
+          "deep": "This is quiet play. The centre is protected, but White no longer threatens to take over the middle, and the c4 bishop can be met by pawn moves at your leisure. The engine calls the position level. From here the better-coordinated pieces and the better-timed break will decide who gets the initiative."
         },
         {
           "san": "Nf6",
-          "note": "Attack the e-pawn.",
+          "note": "Develop and make White keep watching e4.",
           "eval": 0,
           "caps": [
             {
@@ -1507,11 +1552,12 @@
             "w": 7359,
             "d": 586,
             "b": 7715
-          }
+          },
+          "deep": "The knight hits e4, now held by the d3 pawn, and prepares king safety. It controls d5 and can later head for g4, h5 or d7 depending on White's setup. Your position is sound: no weaknesses, a clear bishop plan, and a choice of central and queen-side pawn breaks."
         },
         {
           "san": "O-O",
-          "note": "White castles.",
+          "note": "White's king goes to safety.",
           "eval": 0.1,
           "stats": {
             "total": 65428,
@@ -1537,11 +1583,12 @@
                 "n": 4688
               }
             ]
-          }
+          },
+          "deep": "White keeps the structure small and safe. A natural follow-up is a retreat square for the c4 bishop, then slow central expansion. Neither side can be attacked quickly. That suits you: White's first-move edge has mostly gone, and the side with the clearer plan now takes over."
         },
         {
           "san": "O-O",
-          "note": "Castle too.",
+          "note": "Your king is safe; now think about breaks.",
           "eval": 0.1,
           "caps": [
             {
@@ -1556,11 +1603,12 @@
             "w": 7508,
             "d": 698,
             "b": 8100
-          }
+          },
+          "deep": "With both kings tucked away the game turns to the centre and the queen side. Your options are a d-pawn advance that hits the c4 bishop, or slow queen-side expansion. Do not grab the e4 pawn with the knight: White's d-pawn defends it, and you would lose a piece."
         },
         {
           "san": "Nc3",
-          "note": "White develops.",
+          "note": "White adds a defender to e4 and watches d5.",
           "eval": 0,
           "stats": {
             "total": 17793,
@@ -1586,11 +1634,12 @@
                 "n": 1569
               }
             ]
-          }
+          },
+          "deep": "The knight completes White's control of the key central squares and makes a direct strike with your d-pawn less attractive for the moment. It also blocks White's own c-pawn, so White cannot build a big centre with c3 and d4 without moving again. Your counterplay is free to grow."
         },
         {
           "san": "c6",
-          "note": "Prepare the central pawn push.",
+          "note": "Guard b5 and d5, and prepare d5.",
           "eval": 0.3,
           "caps": [
             {
@@ -1625,7 +1674,8 @@
               "text": "Pushing d5 loses a pawn: after the trades the pawn on d5 is attacked more often than it is defended.",
               "eval": 1.9
             }
-          ]
+          ],
+          "deep": "The pawn guards d5 and b5 against White's c3 knight and supports a later d-pawn advance, which would challenge the c4 bishop and contest the middle. The move also opens a path for your queen and keeps your central options flexible."
         }
       ],
       "plan": {
@@ -1690,7 +1740,7 @@
       "moves": [
         {
           "san": "e4",
-          "note": "White takes the center.",
+          "note": "White takes space and opens lines.",
           "eval": 0.3,
           "stats": {
             "total": 445454883,
@@ -1716,7 +1766,8 @@
                 "n": 8018742
               }
             ]
-          }
+          },
+          "deep": "The king pawn claims central squares and frees the queen and king's bishop. It also gives Black something fixed to aim at: a pawn on e4 can be attacked by pieces and pawns, while your own centre pawns are still at home and can choose where to go later."
         },
         {
           "san": "g6",
@@ -1728,11 +1779,12 @@
             "w": 2597007,
             "d": 216471,
             "b": 2540291
-          }
+          },
+          "deep": "You give White the centre on purpose. The bishop will work from the side, so White's pawns cannot easily reach it early. The price is space: White moves first into the middle, and you must challenge it with a pawn break later. Sitting still is not enough."
         },
         {
           "san": "Nc3",
-          "note": "A flexible move: White waits to see your plan.",
+          "note": "White guards e4 and hides the plan.",
           "eval": 0.2,
           "stats": {
             "total": 5340632,
@@ -1758,11 +1810,12 @@
                 "n": 212953
               }
             ]
-          }
+          },
+          "deep": "The knight protects e4 while leaving White free to choose between a centre with the d-pawn, an attack starting with the f-pawn, or a bishop on the long diagonal. Because the c-pawn is blocked, White's centre will lack that support. Keep developing normally and react to the choice White makes."
         },
         {
           "san": "Bg7",
-          "note": "The bishop takes the long diagonal.",
+          "note": "The bishop points at c3 and the dark squares.",
           "eval": 0.6,
           "stats": {
             "total": 420100,
@@ -1770,11 +1823,12 @@
             "w": 156012,
             "d": 13564,
             "b": 156613
-          }
+          },
+          "deep": "The long diagonal is yours early. It now runs toward White's knight and, if White's pawns move, deep into the queen side. Keeping your own centre pawns back lets you answer any setup: against a big centre you strike it, against a slow one you simply take your share of the middle."
         },
         {
           "san": "f4",
-          "note": "White makes a big center with the f-pawn. The king side may become loose.",
+          "note": "White grabs space toward your king.",
           "eval": 0.1,
           "stats": {
             "total": 325832,
@@ -1800,11 +1854,12 @@
                 "n": 18349
               }
             ]
-          }
+          },
+          "deep": "White claims more space and opens the a7 to g1 diagonal toward White's own king. The f-pawn can no longer support e4 from f3, so that job now falls to White's pieces. White is preparing an aggressive setup, so develop calmly and watch for your chance to hit back in the centre."
         },
         {
           "san": "d6",
-          "note": "Keep a solid base.",
+          "note": "Hold e5 and keep the position sound.",
           "eval": 0.6,
           "caps": [
             {
@@ -1819,11 +1874,12 @@
             "w": 2374,
             "d": 180,
             "b": 2358
-          }
+          },
+          "deep": "The pawn stops White's f-pawn and e-pawn from running you over, and lets the c8 bishop develop, for example to g4 against a knight on f3. The dark squares stay under your control. You are behind in space but ahead in flexibility: White has shown a plan, and you have not yet committed to one."
         },
         {
           "san": "Nf3",
-          "note": "White develops.",
+          "note": "White develops behind the f-pawn.",
           "eval": 0.1,
           "stats": {
             "total": 8335,
@@ -1849,11 +1905,12 @@
                 "n": 209
               }
             ]
-          }
+          },
+          "deep": "The knight covers d4 and e5 and prepares the bishop and king to move. It is also a piece you may pin or trade with the c8 bishop, which would loosen White's hold on the dark squares. White's setup looks for a king-side attack, so your counterplay belongs in the centre."
         },
         {
           "san": "Nf6",
-          "note": "Attack the e-pawn.",
+          "note": "Develop with pressure on e4.",
           "eval": 0.6,
           "caps": [
             {
@@ -1868,11 +1925,12 @@
             "w": 1444,
             "d": 114,
             "b": 1345
-          }
+          },
+          "deep": "The knight attacks e4, which only the c3 knight defends, and gets your king ready to leave the middle. It controls d5, e4 and h5, where White's attack would like to go through. If White pushes the e-pawn, take stock calmly: trading in the centre usually leaves White's pawns loose."
         },
         {
           "san": "Bc4",
-          "note": "White aims at the f-pawn.",
+          "note": "White targets f7, your softest square.",
           "eval": 0.1,
           "stats": {
             "total": 17233,
@@ -1898,11 +1956,12 @@
                 "n": 699
               }
             ]
-          }
+          },
+          "deep": "The bishop lines up on f7, the square only your king guards, and White hopes to combine it with the f-pawn. The bishop is also exposed out there and can become something your central pawns gain time on, so there is no need to panic."
         },
         {
           "san": "O-O",
-          "note": "Castle early: the f-pawn is now defended by the king and rook.",
+          "note": "f7 gets a second defender and the king is safe.",
           "eval": 0.3,
           "caps": [
             {
@@ -1917,11 +1976,12 @@
             "w": 3360,
             "d": 208,
             "b": 2985
-          }
+          },
+          "deep": "Castling answers White's aim directly: the rook joins the king in guarding f7, so a bishop sacrifice there no longer works well. The rook also sits opposite White's f-pawn. Now your pieces are harmonious and White's bishop on c4 and the e4 pawn are the things to look at."
         },
         {
           "san": "O-O",
-          "note": "White castles.",
+          "note": "White castles and leaves pieces in the line of fire.",
           "eval": -0.2,
           "stats": {
             "total": 6871,
@@ -1947,11 +2007,12 @@
                 "n": 425
               }
             ]
-          }
+          },
+          "deep": "White gets the king off the centre but puts it on the a7 to g1 diagonal, which the f-pawn has opened. Before you reply, look hard at the middle: check which White pieces are defended, how well they work together, and which of your own pawns and pieces can reach them."
         },
         {
           "san": "Nxe4",
-          "note": "Grab the pawn. If White takes the knight, a pawn push forks two pieces.",
+          "note": "The central trick: lend a knight, take a pawn.",
           "eval": -0.2,
           "stats": {
             "total": 3326,
@@ -1959,7 +2020,8 @@
             "w": 38,
             "d": 3,
             "b": 61
-          }
+          },
+          "deep": "This removes White's key centre pawn. You give up a knight for it, with a tactical route to recover the material, because White's bishop on c4 stands where a pawn can hit it and gain time. If White takes on f7 first and then your knight, your rook has recaptured on f7 and can collect the f4 pawn."
         },
         {
           "san": "Nxe4",
@@ -1989,11 +2051,12 @@
                 "n": 1
               }
             ]
-          }
+          },
+          "deep": "White takes your knight with the c3 knight and is a piece up for a pawn. The knight now stands in the middle on e4. This is White's critical reply, and the engine still rates the position as level or a touch better for you, so calculate your most forcing moves before anything quiet."
         },
         {
           "san": "d5",
-          "note": "The pawn forks the bishop and the knight.",
+          "note": "Fork: the pawn hits the bishop and the knight.",
           "eval": -0.2,
           "caps": [
             {
@@ -2013,11 +2076,12 @@
             "w": 36,
             "d": 1,
             "b": 57
-          }
+          },
+          "deep": "The point of the whole idea. One pawn attacks c4 and e4 together, so White cannot save both for free. It also takes over the centre that White wanted to own. Your queen supports the pawn, so taking it with the bishop only lets your queen come out to a strong central square."
         },
         {
           "san": "Bd3",
-          "note": "White saves the bishop and defends the knight.",
+          "note": "White saves the bishop and keeps the knight defended.",
           "eval": -0.1,
           "stats": {
             "total": 93,
@@ -2043,11 +2107,12 @@
                 "n": 2
               }
             ]
-          }
+          },
+          "deep": "The bishop steps away from the pawn that attacked it and lands on d3, where it defends the knight on e4. White prefers keeping the bishop safe and the knight protected over leaving the bishop on its more active diagonal toward f7."
         },
         {
           "san": "dxe4",
-          "note": "Take the knight.",
+          "note": "Collect the knight; the material comes back.",
           "eval": -0.3,
           "caps": [
             {
@@ -2079,11 +2144,12 @@
               "text": "You are a piece down until you retake on e4. Any other move lets White keep the extra piece.",
               "eval": 5.1
             }
-          ]
+          ],
+          "deep": "Your knight is paid for. The pawn on e4 now attacks both White's bishop and f3 knight, so White has no time for anything else and must deal with it at once. You have traded a side of White's attack for a clear, open game."
         },
         {
           "san": "Bxe4",
-          "note": "White takes the pawn, so material is level.",
+          "note": "White recaptures with the bishop.",
           "eval": -0.2,
           "stats": {
             "total": 14,
@@ -2092,11 +2158,12 @@
             "d": 0,
             "b": 9,
             "alts": []
-          }
+          },
+          "deep": "Material is level again. White's bishop is active on e4 and the f-pawn is a little loose, while you have a half-open d-file to use. From e4 the bishop looks along the long diagonal toward your queen side, so your next job is to blunt it and then bring out your last pieces."
         },
         {
           "san": "c6",
-          "note": "Block the long diagonal: the bishop on e4 was eyeing b7 and the rook on a8.",
+          "note": "Blunt the e4 bishop and free the c8 bishop.",
           "eval": 0,
           "caps": [
             {
@@ -2126,7 +2193,8 @@
             "w": 3,
             "d": 0,
             "b": 3
-          }
+          },
+          "deep": "The pawn closes the diagonal from e4 toward b7, so your c8 bishop no longer has to stay home guarding it and can develop. It also gives the queen a route out and supports a later push. You have come through the opening with an equal, easy game."
         }
       ],
       "plan": {
@@ -2195,7 +2263,7 @@
       "moves": [
         {
           "san": "d4",
-          "note": "White takes the center.",
+          "note": "White takes the centre from the queen side.",
           "eval": 0.3,
           "stats": {
             "total": 445454883,
@@ -2221,7 +2289,8 @@
                 "n": 8018742
               }
             ]
-          }
+          },
+          "deep": "The queen pawn stands defended from the start, so it is harder to attack than an e-pawn. It controls c5 and e5 and opens the c1 bishop. Your setup works just as well here: let White take space, then challenge it with the c-pawn or e-pawn once your pieces are behind the break."
         },
         {
           "san": "g6",
@@ -2233,11 +2302,12 @@
             "w": 1279984,
             "d": 109078,
             "b": 1290877
-          }
+          },
+          "deep": "You keep every option: the position can become a King's Indian or stay in Modern territory. From g7 the bishop will aim at d4 and beyond. The price is that White may take as much of the centre as they like, so plan from the start to challenge it with pawns, not only pieces."
         },
         {
           "san": "c4",
-          "note": "White adds space.",
+          "note": "White gains space and controls d5.",
           "eval": 0.4,
           "stats": {
             "total": 2674249,
@@ -2263,11 +2333,12 @@
                 "n": 265632
               }
             ]
-          }
+          },
+          "deep": "The c-pawn takes d5 away from your pawns and pieces and supports a wide centre. It also leaves d4 without help from a c3 pawn, and gives up the square c3 to a knight. More space is a real edge if White keeps it; it turns into weaknesses if your break arrives on time."
         },
         {
           "san": "Bg7",
-          "note": "The bishop takes the long diagonal.",
+          "note": "The bishop watches d4 from a distance.",
           "eval": 0.6,
           "stats": {
             "total": 490057,
@@ -2275,11 +2346,12 @@
             "w": 192911,
             "d": 14490,
             "b": 185891
-          }
+          },
+          "deep": "Developed before your knight, the bishop has a completely open diagonal for the moment and asks how White will hold d4. Keeping the knight at home also keeps your f-pawn free. You can still choose between the e-pawn break and the c-pawn break after seeing White's next setup."
         },
         {
           "san": "Nc3",
-          "note": "White develops.",
+          "note": "White supports d5 and prepares the e-pawn.",
           "eval": 0.6,
           "stats": {
             "total": 392953,
@@ -2305,11 +2377,12 @@
                 "n": 8318
               }
             ]
-          }
+          },
+          "deep": "The knight's main idea is to back a big centre with the e-pawn and to control d5. It is natural and strong. What it does not do is help d4, which your bishop is aimed at; in some lines your bishop can even trade itself for this knight and damage White's queen-side pawns."
         },
         {
           "san": "d6",
-          "note": "Keep a solid base.",
+          "note": "Take control of e5 and prepare the e-break.",
           "eval": 0.5,
           "caps": [
             {
@@ -2324,11 +2397,12 @@
             "w": 12902,
             "d": 935,
             "b": 12391
-          }
+          },
+          "deep": "This is the foundation of the King's Indian structure. The pawn stops White from gaining more room on e5 and prepares your own e-pawn to hit d4. Your c8 bishop is freed. You concede space for a few moves in return for a solid position with a clear plan of attack on the centre."
         },
         {
           "san": "e4",
-          "note": "White builds the full classical center.",
+          "note": "White builds the full classical centre.",
           "eval": 0.6,
           "stats": {
             "total": 49168,
@@ -2354,11 +2428,12 @@
                 "n": 1920
               }
             ]
-          }
+          },
+          "deep": "Pawns on c4, d4 and e4 give White the most space possible and restrict your knights. The centre is impressive but must be maintained: every break you play asks White to trade, push or defend. Each of those answers hands you something, whether open lines or dark squares."
         },
         {
           "san": "Nf6",
-          "note": "Attack the e-pawn.",
+          "note": "Develop and put the question to e4.",
           "eval": 0.7,
           "caps": [
             {
@@ -2373,11 +2448,12 @@
             "w": 7218,
             "d": 484,
             "b": 6904
-          }
+          },
+          "deep": "The knight attacks e4 and watches d5 and h5, and your king can leave the centre next. White now has to show a setup: a piece or a pawn must look after e4, and each choice gives something up. Your break with the e-pawn is close, aimed at d4, so count the captures before playing it."
         },
         {
           "san": "Nf3",
-          "note": "White develops.",
+          "note": "The Classical setup: White develops solidly.",
           "eval": 0.5,
           "stats": {
             "total": 168636,
@@ -2403,11 +2479,12 @@
                 "n": 10744
               }
             ]
-          }
+          },
+          "deep": "The knight defends d4 and covers e5, the two squares your break targets, and prepares quick king safety. White is not pushing the f-pawn, so no attack is coming yet. This is a sound approach, and it gives you time to secure the king before challenging the centre."
         },
         {
           "san": "O-O",
-          "note": "Castle early.",
+          "note": "King first, then the break.",
           "eval": 0.6,
           "caps": [
             {
@@ -2432,11 +2509,12 @@
               "text": "The e4 pawn is guarded by the knight on c3, so this just gives a knight for a pawn.",
               "eval": 4.7
             }
-          ]
+          ],
+          "deep": "With your king safe and the rook on f8, the centre can open with much less risk to you. Do not be tempted by the e4 pawn now: the c3 knight defends it and you would lose your own knight. Your knight on f6 does more by staying and adding weight to the pawn break that comes next."
         },
         {
           "san": "Be2",
-          "note": "White develops.",
+          "note": "White develops and clears the way to castle.",
           "eval": 0.6,
           "stats": {
             "total": 135564,
@@ -2462,11 +2540,12 @@
                 "n": 10193
               }
             ]
-          }
+          },
+          "deep": "A quiet, reliable square. The bishop stays out of the way of White's own pawns and keeps the king side compact. White is content to hold the space and expand on the queen side later. You have a free hand to strike at d4 while the king is still on e1."
         },
         {
           "san": "e5",
-          "note": "Hit the d-pawn and fight for the center.",
+          "note": "The King's Indian break: hit d4 head on.",
           "eval": 0.6,
           "caps": [
             {
@@ -2491,7 +2570,8 @@
               "text": "The e4 pawn is guarded by the knight on c3, so this just gives a knight for a pawn.",
               "eval": 4.9
             }
-          ]
+          ],
+          "deep": "The pawn is not given away: if White trades on e5 and then trades queens, the knight that takes on e5 allows your knight to take on e4, and you win the pawn back. If White pushes past instead, the centre locks and your attack runs with the f-pawn on the king side while White plays on the queen side."
         }
       ],
       "plan": {
@@ -2564,7 +2644,7 @@
       "moves": [
         {
           "san": "d4",
-          "note": "White takes the center.",
+          "note": "White takes the centre from the queen side.",
           "eval": 0.3,
           "stats": {
             "total": 445454883,
@@ -2590,7 +2670,8 @@
                 "n": 8018742
               }
             ]
-          }
+          },
+          "deep": "The queen pawn stands defended from the start, so it is harder to attack than an e-pawn. It controls c5 and e5 and opens the c1 bishop. Your setup works just as well here: let White take space, then challenge it with the c-pawn or e-pawn once your pieces are behind the break."
         },
         {
           "san": "g6",
@@ -2602,11 +2683,12 @@
             "w": 1279984,
             "d": 109078,
             "b": 1290877
-          }
+          },
+          "deep": "You keep every option: the position can become a King's Indian or stay in Modern territory. From g7 the bishop will aim at d4 and beyond. The price is that White may take as much of the centre as they like, so plan from the start to challenge it with pawns, not only pieces."
         },
         {
           "san": "Nf3",
-          "note": "White develops a knight.",
+          "note": "White develops and holds back the c-pawn.",
           "eval": 0.5,
           "stats": {
             "total": 2674249,
@@ -2632,7 +2714,8 @@
                 "n": 265632
               }
             ]
-          }
+          },
+          "deep": "The knight controls e5 and supports d4 without committing to a wide centre. It suggests a solid system. Because White is not grabbing space, you face less pressure and can set up in comfort, then take your share of the middle with whichever central pawn suits the position."
         },
         {
           "san": "Bg7",
@@ -2644,11 +2727,12 @@
             "w": 161914,
             "d": 14319,
             "b": 167931
-          }
+          },
+          "deep": "It eyes d4, which has only the knight and queen behind it. White has many ways to continue, and your bishop move commits you to none of the replies in particular. Keep your central pawns flexible: where White puts the queen-side bishop will tell you which break gains the most."
         },
         {
           "san": "Bf4",
-          "note": "White develops the bishop before the pawns.",
+          "note": "The London bishop: White eyes the dark squares.",
           "eval": 0.3,
           "stats": {
             "total": 343864,
@@ -2674,11 +2758,12 @@
                 "n": 24325
               }
             ]
-          }
+          },
+          "deep": "White gets this bishop out before the e-pawn locks it in. From f4 it controls e5, making your e-pawn break harder, and watches c7. The drawback is that it can be chased: a knight to h5 or an advancing e-pawn gains time on it, and it no longer guards b2."
         },
         {
           "san": "d6",
-          "note": "Keep a solid base.",
+          "note": "Start building toward e5 against the bishop.",
           "eval": 0.5,
           "caps": [
             {
@@ -2693,11 +2778,12 @@
             "w": 20773,
             "d": 1773,
             "b": 21998
-          }
+          },
+          "deep": "The pawn fights for e5, the square White's bishop is trying to own, and blunts its diagonal toward c7. With a knight to d7 behind it, the e-pawn advance will come with a gain of time on the bishop. Your c8 bishop is free as well. Prepare it first, then strike."
         },
         {
           "san": "e3",
-          "note": "White supports the center.",
+          "note": "White cements d4.",
           "eval": 0.2,
           "stats": {
             "total": 69063,
@@ -2723,11 +2809,12 @@
                 "n": 1657
               }
             ]
-          }
+          },
+          "deep": "A modest move that makes d4 very hard to break and opens the f1 bishop. It also takes the square f4's bishop might have retreated through, and leaves White with little central ambition. You are fully equal already; the engine barely gives White anything. Develop and prepare the break."
         },
         {
           "san": "Nf6",
-          "note": "Develop and watch the center.",
+          "note": "Develop first; prepare a central break.",
           "eval": 0.2,
           "caps": [
             {
@@ -2756,11 +2843,12 @@
               "text": "e5 is attacked three times (pawn, bishop, knight) and defended twice, so the pawn is lost. Count before you push.",
               "eval": 1.8
             }
-          ]
+          ],
+          "deep": "The knight watches e4 and d5 and can later jump to h5 to challenge White's f4 bishop. You can develop, secure the king, and then choose a central break. The position calls for preparation before opening lines against White's centre."
         },
         {
           "san": "Be2",
-          "note": "White develops.",
+          "note": "White develops a third minor piece.",
           "eval": 0.1,
           "stats": {
             "total": 212786,
@@ -2786,11 +2874,12 @@
                 "n": 15788
               }
             ]
-          }
+          },
+          "deep": "The bishop goes to a safe, modest square and clears the way for White's king to leave the centre. White is playing for a sound position rather than an advantage out of the opening. Nothing threatens you, so continue with the natural plan."
         },
         {
           "san": "O-O",
-          "note": "Castle early.",
+          "note": "King safe, rook ready for the e-file.",
           "eval": 0.2,
           "stats": {
             "total": 9113,
@@ -2798,11 +2887,12 @@
             "w": 2835,
             "d": 257,
             "b": 2966
-          }
+          },
+          "deep": "Your setup is almost complete: safe king, bishop on g7, knight on f6. The rook can soon come to e8 behind the e-pawn. Next comes the queen-side knight and the central push, or alternatively the c-pawn hitting d4 from the side. Both are sound ways to play for the initiative."
         },
         {
           "san": "O-O",
-          "note": "White castles.",
+          "note": "White castles; neither side has traded.",
           "eval": 0,
           "stats": {
             "total": 10407,
@@ -2828,11 +2918,12 @@
                 "n": 531
               }
             ]
-          }
+          },
+          "deep": "Both sides have developed pieces that contest central squares, but no pieces or pawns have been traded. White may support the bishop on f4 and develop the queen-side pieces. You can finish development and prepare a central break against White's setup."
         },
         {
           "san": "Nbd7",
-          "note": "Develop the second knight and prepare the e-pawn push.",
+          "note": "Back the e-pawn without blocking the c-pawn.",
           "eval": 0.3,
           "stats": {
             "total": 5410,
@@ -2840,7 +2931,8 @@
             "w": 483,
             "d": 38,
             "b": 553
-          }
+          },
+          "deep": "From d7 the knight supports e5 and c5, and unlike a knight on c6 it leaves your c-pawn free to move. It blocks the c8 bishop for a moment, which is a fair price: after the central push the knight gets fresh squares and the bishop comes out. Your position is comfortable and equal."
         }
       ],
       "plan": {
@@ -2903,7 +2995,7 @@
       "moves": [
         {
           "san": "Nf3",
-          "note": "White starts with a knight.",
+          "note": "White develops first and reveals little.",
           "eval": 0.3,
           "stats": {
             "total": 445454883,
@@ -2929,7 +3021,8 @@
                 "n": 8018742
               }
             ]
-          }
+          },
+          "deep": "The knight controls e5 and d4 and keeps every structure available. It stops an immediate e-pawn advance by you. Since no pawn has moved, nothing is fixed yet. Put your bishop on g7 as planned (a fianchetto); it works against whichever pawn formation White chooses later."
         },
         {
           "san": "g6",
@@ -2941,11 +3034,12 @@
             "w": 139482,
             "d": 13225,
             "b": 142374
-          }
+          },
+          "deep": "You answer flexibility with flexibility. The bishop will go to g7 and your king will be safe quickly, while the central pawns wait to see where White goes. There is no early target for either side, so the fight will be about who claims the centre at the best moment."
         },
         {
           "san": "g3",
-          "note": "White prepares the same plan.",
+          "note": "White prepares the same bishop setup.",
           "eval": 0.2,
           "stats": {
             "total": 294455,
@@ -2971,11 +3065,12 @@
                 "n": 12482
               }
             ]
-          }
+          },
+          "deep": "White will put a bishop on g2, aiming through the centre at your queen side. It is a safe, patient system. Because White is not occupying the middle with pawns yet, you are free to take space there yourself once your pieces are placed to support it."
         },
         {
           "san": "Bg7",
-          "note": "The bishop takes the long diagonal.",
+          "note": "Your bishop gets out first.",
           "eval": 0.2,
           "stats": {
             "total": 64676,
@@ -2983,11 +3078,12 @@
             "w": 23713,
             "d": 2262,
             "b": 23722
-          }
+          },
+          "deep": "The bishop controls d4 and e5 from a distance and readies your king side. With White playing slowly, your setup can be chosen at leisure: a modest d-pawn followed by the e-pawn claims the centre, while an early c-pawn fights for d4. Both are reasonable plans."
         },
         {
           "san": "Bg2",
-          "note": "White's bishop takes the diagonal.",
+          "note": "White's bishop covers the other long diagonal.",
           "eval": 0.2,
           "stats": {
             "total": 49676,
@@ -3013,11 +3109,12 @@
                 "n": 696
               }
             ]
-          }
+          },
+          "deep": "From g2 the bishop looks down the long diagonal toward b7, but White's own knight on f3 is in the way for now. If the knight moves, the bishop presses d5 and reaches further into your queen side. Keep that diagonal in mind when you move your d-pawn or e-pawn."
         },
         {
           "san": "d6",
-          "note": "Solid and flexible.",
+          "note": "Support e5 and blunt the g2 bishop in advance.",
           "eval": 0.5,
           "caps": [
             {
@@ -3032,11 +3129,12 @@
             "w": 3769,
             "d": 356,
             "b": 3741
-          }
+          },
+          "deep": "The pawn backs a central advance with the e-pawn and guards e5 against White's knight. It frees the c8 bishop while b7 stays safely covered by it for now. A solid pawn chain on dark squares will leave White's light-squared bishop less to bite on if its diagonal opens."
         },
         {
           "san": "O-O",
-          "note": "White castles.",
+          "note": "White's king is safe behind the g2 bishop.",
           "eval": 0.3,
           "stats": {
             "total": 13772,
@@ -3062,11 +3160,12 @@
                 "n": 546
               }
             ]
-          }
+          },
+          "deep": "A very secure king position. White still has not chosen a central structure, and will likely do so with the d-pawn or c-pawn next. Each moment White waits is a chance for you to take the space: a centre taken early and well supported is a real asset in quiet openings."
         },
         {
           "san": "Nf6",
-          "note": "Develop.",
+          "note": "Develop and control e4.",
           "eval": 0.4,
           "caps": [
             {
@@ -3081,11 +3180,12 @@
             "w": 2257,
             "d": 212,
             "b": 2222
-          }
+          },
+          "deep": "The knight stops White's e-pawn from advancing comfortably and clears the back rank for castling. It also helps your own central plans by covering d5. It temporarily blocks the g7 bishop, which is no concern while the centre is still closed."
         },
         {
           "san": "d3",
-          "note": "White supports the center.",
+          "note": "White supports e4 in reverse fashion.",
           "eval": 0.2,
           "stats": {
             "total": 21668,
@@ -3111,11 +3211,12 @@
                 "n": 1173
               }
             ]
-          }
+          },
+          "deep": "White aims to push the e-pawn later and play the opening you are playing, with an extra move. It is solid but unambitious: the knight on f3 blocks the g2 bishop's diagonal to e4. You have equal chances and can contest the centre while White completes development."
         },
         {
           "san": "O-O",
-          "note": "Castle early.",
+          "note": "Complete king safety before taking space.",
           "eval": 0.1,
           "stats": {
             "total": 13308,
@@ -3123,11 +3224,12 @@
             "w": 4635,
             "d": 490,
             "b": 4414
-          }
+          },
+          "deep": "Your king is secure and the f8 rook supports central and f-file play. The e-pawn or c-pawn can advance when supported. There is no hurry: a well-supported central advance can shape the middlegame, and you can prepare one with your pieces."
         },
         {
           "san": "Nbd2",
-          "note": "White develops.",
+          "note": "White reroutes the knight to support e4.",
           "eval": -0.2,
           "stats": {
             "total": 18666,
@@ -3153,11 +3255,12 @@
                 "n": 1071
               }
             ]
-          }
+          },
+          "deep": "On d2 the knight backs the e-pawn advance and can later head to c4, leaving the c-pawn free. It does block the c1 bishop for now, so White is temporarily less active. That gives you the chance to grab the centre while White's pieces are still stepping on one another."
         },
         {
           "san": "e5",
-          "note": "Claim the center now that you are castled.",
+          "note": "Claim the centre with everything behind it.",
           "eval": 0.2,
           "stats": {
             "total": 5004,
@@ -3165,7 +3268,8 @@
             "w": 556,
             "d": 53,
             "b": 528
-          }
+          },
+          "deep": "The pawn is supported by d6 and takes d4 and f4 from White. Your knight on b8 can follow to c6 and the bishop to e6. The cost: d5 becomes slightly weak, and the g7 bishop now has your own pawn beyond the f6 knight. In exchange you have space and an easy plan."
         }
       ],
       "plan": {
@@ -3230,7 +3334,7 @@
       "moves": [
         {
           "san": "c4",
-          "note": "White starts with the side pawn.",
+          "note": "White controls d5 from the flank.",
           "eval": 0.2,
           "stats": {
             "total": 445454883,
@@ -3256,11 +3360,12 @@
                 "n": 10806602
               }
             ]
-          }
+          },
+          "deep": "The English move fights for the centre without putting a pawn there. It gives White's queen a path out and prepares pressure on d5. Your bishop on the long diagonal is a fine answer: the bishop fights for the dark squares, which this first move does nothing to cover."
         },
         {
           "san": "g6",
-          "note": "Prepare the bishop for the long diagonal.",
+          "note": "Prepare the bishop to rule the dark squares.",
           "eval": 0.4,
           "stats": {
             "total": 8003975,
@@ -3268,11 +3373,12 @@
             "w": 126843,
             "d": 10209,
             "b": 125664
-          }
+          },
+          "deep": "White's first move aimed at light squares, so placing your bishop on g7 takes the other half of the board, notably d4. The game may turn into a queen-pawn opening if White pushes the d-pawn, or stay symmetrical. Your setup handles both without changes."
         },
         {
           "san": "Nc3",
-          "note": "White develops.",
+          "note": "White doubles up on d5.",
           "eval": 0.3,
           "stats": {
             "total": 262181,
@@ -3298,11 +3404,12 @@
                 "n": 15543
               }
             ]
-          }
+          },
+          "deep": "The knight and c-pawn together control d5 and support e4. White keeps open whether to build a big centre or play quietly. The knight also stands on your future bishop's diagonal, which makes it a natural target and a piece you can sometimes trade on good terms."
         },
         {
           "san": "Bg7",
-          "note": "The bishop takes the long diagonal.",
+          "note": "The bishop aims at c3 and d4.",
           "eval": 0.6,
           "stats": {
             "total": 114813,
@@ -3310,11 +3417,12 @@
             "w": 47870,
             "d": 3743,
             "b": 45910
-          }
+          },
+          "deep": "The long diagonal is already working: it points at White's knight and toward b2. That restrains White's play on the queen side. You still have the choice between copying White with the c-pawn and heading for a King's Indian with the d-pawn."
         },
         {
           "san": "g3",
-          "note": "White prepares to fianchetto.",
+          "note": "White prepares a bishop on the long diagonal.",
           "eval": 0.3,
           "stats": {
             "total": 97447,
@@ -3340,11 +3448,12 @@
                 "n": 9987
               }
             ]
-          }
+          },
+          "deep": "White's bishop will join the fight for d5 from g2. The plan is slow pressure: light squares in the centre and queen-side expansion with the b-pawn. It leaves d4 uncovered by pawns, and that is the square where your side can find its counterplay."
         },
         {
           "san": "c5",
-          "note": "Take space on the queen side and mirror White.",
+          "note": "Grab space and contest d4.",
           "eval": 0.2,
           "caps": [
             {
@@ -3369,11 +3478,12 @@
               "text": "Pushing d5 simply offers a pawn: the knight takes it and you have no good way to win it back.",
               "eval": 1.1
             }
-          ]
+          ],
+          "deep": "The c-pawn contests d4 with the g7 bishop behind it and gains queen-side space. This keeps the position balanced and gives you a foothold in the centre. The bishop reached the long diagonal first, so d4 is already a square you can challenge."
         },
         {
           "san": "Bg2",
-          "note": "White's bishop takes the diagonal.",
+          "note": "White's bishop joins the fight for d5.",
           "eval": 0.2,
           "stats": {
             "total": 4280,
@@ -3399,11 +3509,12 @@
                 "n": 65
               }
             ]
-          }
+          },
+          "deep": "The bishop adds to White's grip on d5 and looks along to b7. White's next ideas are the b-pawn advance with a rook behind it, or preparing the d-pawn. Your answer is the same kind of patient development, keeping enough control of d4 to meet the central break."
         },
         {
           "san": "Nc6",
-          "note": "Develop a knight toward the center.",
+          "note": "Add control over d4.",
           "eval": 0.2,
           "caps": [
             {
@@ -3418,11 +3529,12 @@
             "w": 1409,
             "d": 111,
             "b": 1247
-          }
+          },
+          "deep": "The knight adds control of d4 and can jump into it if White allows. It also watches b4 and e5. It blocks the long diagonal from g2 to b7, so White's new bishop has less to aim at. Development continues with no weaknesses created."
         },
         {
           "san": "Nf3",
-          "note": "White develops.",
+          "note": "White develops and contests d4.",
           "eval": 0.2,
           "stats": {
             "total": 16999,
@@ -3448,11 +3560,12 @@
                 "n": 475
               }
             ]
-          }
+          },
+          "deep": "The knight covers d4 so that White can later push the d-pawn or castle and play on the queen side. This is the key square of the position: whoever can use it or break through it first gets the initiative. Decide how your remaining king-side pieces will back your central play."
         },
         {
           "san": "e6",
-          "note": "Support a later central push.",
+          "note": "Prepare d5 and make room for the g8 knight.",
           "eval": 0.2,
           "caps": [
             {
@@ -3467,7 +3580,8 @@
             "w": 623,
             "d": 45,
             "b": 666
-          }
+          },
+          "deep": "The pawn readies your d-pawn advance and lets the knight develop to e7, where it does not block the g7 bishop. It leaves d6 a little soft, which you must watch if White's knight heads there. With the centre push prepared, the position is balanced and rich."
         }
       ],
       "plan": {
